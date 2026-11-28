@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#183b2b">
-<title>Farmer Voice | AGRIOS Research</title>
+<title>Farmer Voice | AGRIOS Farm Intelligence Research</title>
+<meta name="description" content="Explore farming challenges, practical solutions, and the AGRIOS vision for a farmer-first autonomous farm operating system. Share your experience in our research survey.">
 <style>
 :root{--forest:#183b2b;--green:#2f6948;--sage:#dfeadf;--paper:#f6f7f1;--ink:#203128;--muted:#66766a;--line:#dfe6dc;--gold:#d9a84e}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Segoe UI",Arial,sans-serif}
@@ -27,10 +28,10 @@ footer{background:#fff;border-top:1px solid var(--line);padding:25px clamp(20px,
 <header>
   <a class="brand" href="#">Farmer <span>Voice</span></a>
   <nav class="nav" aria-label="Main navigation">
-    <a href="#why">Why this research?</a>
+    <a href="#problems">Farm challenges</a>
+    <a href="#agrios">About AGRIOS</a>
     <a href="#how">How it works</a>
     <a class="btn" href="farmer-survey.html">Take the survey ↗</a>
-    
   </nav>
 </header>
 
@@ -65,13 +66,66 @@ footer{background:#fff;border-top:1px solid var(--line);padding:25px clamp(20px,
     </div>
   </section>
 
+  <section id="problems" style="margin-top:60px">
+    <div class="section-head">
+      <div class="eyebrow">Challenges and practical responses</div>
+      <h2>Farming is a connected system. Its problems need connected thinking.</h2>
+      <p>Every farm is different. These are common areas farmers may face—not assumptions about every farmer. Good decisions depend on local conditions, reliable evidence and the farmer’s experience.</p>
+    </div>
+    <div class="cards">
+      <article class="card"><div class="icon">💸</div><h3>Rising input costs</h3><p>Seed, fertilizer, pesticides, fuel, machinery and labour can reduce margins. Practical responses include recording costs, comparing options, avoiding unnecessary applications and planning inputs around crop need.</p></article>
+      <article class="card"><div class="icon">🌦️</div><h3>Weather uncertainty</h3><p>Rain, heat, cold, wind and changing seasons affect sowing, irrigation and harvest. Weather-aware planning can help farmers prepare, while forecasts must be treated as probabilities—not guarantees.</p></article>
+      <article class="card"><div class="icon">💧</div><h3>Water and soil pressure</h3><p>Water availability, salinity, soil structure and nutrient imbalance can limit crop performance. Soil and water testing, suitable crop choices and efficient irrigation can support better resource decisions.</p></article>
+      <article class="card"><div class="icon">🌱</div><h3>Pests and crop health</h3><p>Symptoms can have several causes. Field observation, correct identification, integrated pest management and expert confirmation help avoid treating the wrong problem or using chemicals unnecessarily.</p></article>
+      <article class="card"><div class="icon">📉</div><h3>Uncertain returns</h3><p>Yield alone does not determine success: costs, quality, price and losses matter too. Farm budgeting and scenario comparisons can help farmers understand possible profit and risk before committing.</p></article>
+      <article class="card"><div class="icon">🧑‍🌾</div><h3>Time, labour and decisions</h3><p>Many activities compete for limited time and resources. Clear field records, timely reminders and practical operation plans can reduce avoidable confusion and help prioritise work.</p></article>
+    </div>
+  </section>
+
+  <section id="agrios" style="margin-top:60px">
+    <div class="section-head">
+      <div class="eyebrow">The AGRIOS vision</div>
+      <h2>One intelligent operating layer for the whole farm.</h2>
+      <p>AGRIOS is envisioned as an Autonomous Farm Operating System: a farmer-centred platform that connects information and decisions across fields, crops, resources, finances and operations—with the long-term objective of improving farm profitability.</p>
+    </div>
+    <div class="cards">
+      <article class="card"><div class="icon">🗺️</div><h3>Field and Farm Twin</h3><p>A structured digital picture of each field and the wider farm—its crop, area, history, conditions, activities and constraints—so recommendations have context.</p></article>
+      <article class="card"><div class="icon">🧠</div><h3>Crop and Agronomy Intelligence</h3><p>Crop-stage-aware decision support that considers crop needs, local conditions, agronomic practices and the evidence available for a recommendation.</p></article>
+      <article class="card"><div class="icon">🩺</div><h3>Crop Doctor</h3><p>A planned crop-health support system that combines image observations with field context, possible diagnoses, supporting and conflicting evidence, and uncertainty.</p></article>
+      <article class="card"><div class="icon">🌤️</div><h3>Climate and Risk Intelligence</h3><p>Connect weather information with crop stage and farm activity to help assess risks and prepare for conditions such as rainfall, heat or cold.</p></article>
+      <article class="card"><div class="icon">🧪</div><h3>Soil, Water and Resource Intelligence</h3><p>Bring together soil and water test results, resource availability and field observations to support suitable crop and input decisions.</p></article>
+      <article class="card"><div class="icon">📒</div><h3>Farm Accountant</h3><p>Organise field-wise expenses, input use, labour, machinery, sales and returns to make the farm’s economics easier to understand.</p></article>
+      <article class="card"><div class="icon">📈</div><h3>Profit Simulator and Planner</h3><p>Compare possible crop or management scenarios using stated assumptions, estimated costs, potential returns and risks—without presenting estimates as guaranteed profit.</p></article>
+      <article class="card"><div class="icon">🛒</div><h3>Market Intelligence</h3><p>In the future, help farmers examine market signals, price information, demand and selling options, while showing data sources and freshness.</p></article>
+      <article class="card"><div class="icon">⚙️</div><h3>Farm Operations and Autonomy</h3><p>Coordinate tasks and, over time, support connected equipment where safe and appropriate. Autonomy should increase gradually, with farmer permission, safeguards and oversight.</p></article>
+    </div>
+    <div class="band" style="margin-top:24px">
+      <div>
+        <div class="eyebrow">How AGRIOS is intended to work</div>
+        <h2>From field evidence to verified learning.</h2>
+        <p>AGRIOS aims to understand the field context, gather relevant data, evaluate options, explain a recommendation and its uncertainty, and record what the farmer chose and what happened afterward.</p>
+        <p>Over time, verified outcomes can help assess which recommendations work under which conditions. The farmer remains central to important decisions.</p>
+      </div>
+      <div class="bandbox">
+        <strong>AGRIOS decision cycle</strong>
+        <span>Observe field → Understand context → Compare options → Explain recommendation → Farmer decides → Record action and outcome → Verify and learn</span>
+      </div>
+    </div>
+    <div class="cards" style="margin-top:16px">
+      <article class="card"><div class="icon">🎯</div><h3>Profit-focused, not feature-focused</h3><p>Technology should be judged by its practical contribution to farmer income, cost control, resilience or time—not by how many features it contains.</p></article>
+      <article class="card"><div class="icon">🔎</div><h3>Evidence and transparency</h3><p>Recommendations should explain their basis, identify missing information and avoid pretending uncertain results are verified facts.</p></article>
+      <article class="card"><div class="icon">🤝</div><h3>Farmer control</h3><p>AGRIOS should support farmers rather than replace their judgement. Important actions need clear permissions, safety checks and the ability to review or decline.</p></article>
+    </div>
+    <p class="callout" style="background:#fbf6e9;border-left:3px solid var(--gold);padding:14px 16px;border-radius:0 9px 9px 0;color:#625233;margin-top:22px"><strong>Research-stage transparency:</strong> The website and farmer survey are available now. AGRIOS is being researched and developed; the systems described here represent its direction and planned capabilities, not a claim that every feature is already operational.</p>
+  </section>
+
   <section class="band">
     <div>
       <div class="eyebrow">About the concept</div>
-      <h2>AGRIOS: a research-stage farm intelligence idea</h2>
-      <p>AGRIOS is being explored as a future farm operating system that could help farmers make better-informed decisions about crops, inputs, weather, costs and farm operations.</p>
-      <p><strong>It is currently a concept under research and development.</strong> This survey does not claim that a complete AGRIOS product is already available.</p>
-      <a class="btn"href="farmer-survey.html" >Give feedback on the concept →</a>
+      <h2>AGRIOS: a farmer-first farm intelligence vision</h2>
+      <p>AGRIOS is envisioned as an Autonomous Farm Operating System that connects crop, weather, soil, water, market, financial and operational intelligence. Its guiding objective is to help farmers improve profit through better-informed whole-farm decisions.</p>
+      <p><strong>AGRIOS is currently in research and development. The platform vision and systems described here are planned capabilities, not a statement that a complete product is already available.</strong> This survey does not claim that a complete AGRIOS product is already available.</p>
+      <a class="btn" href="farmer-survey.html">Give feedback on the concept →</a>
     </div>
     <div class="bandbox">
       <strong>What we want to learn</strong>
