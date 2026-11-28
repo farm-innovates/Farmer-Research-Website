@@ -1,269 +1,735 @@
 <!DOCTYPE html>
+
+<!DOCTYPE html>
+
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="AGRIOS — किसान की समझ, खेत का डेटा और बेहतर फैसले। Farmer-first agricultural intelligence research for practical, explainable farm decisions.">
-<title>AGRIOS | खेती के फैसले, किसान के हाथ</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#173D2D" name="theme-color"/>
+<meta content="AGRIOS का किसान-केंद्रित परिचय, खेती की वास्तविक चुनौतियां, भविष्य की जिम्मेदार कृषि-सहायता की दृष्टि और किसान सर्वे।" name="description"/>
+<title>खेती के फैसले | AGRIOS — किसान-केंद्रित कृषि पहल</title>
 <style>
 :root{
- --forest:#153f32;--green:#286b4d;--leaf:#73a96b;--lime:#d8ed9a;
- --cream:#f7f5e9;--paper:#fffdf6;--soil:#8c5d3c;--gold:#efc56c;
- --ink:#1e3028;--muted:#64736a;--line:#dfe7d9;--white:#fff;
- --shadow:0 16px 45px rgba(21,63,50,.10);--radius:24px;
+  --forest:#173D2D; --forest-deep:#102B20; --green:#477A50; --leaf:#BBD69A;
+  --mint:#E7F0DE; --ivory:#F8F7F0; --paper:#FFFFFF; --gold:#D5A443;
+  --ink:#203329; --muted:#66766A; --line:#DDE5D9; --shadow:0 18px 55px rgba(24,53,37,.11);
+  --radius:24px; --max:1160px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,"Noto Sans Devanagari","Segoe UI",Arial,sans-serif;line-height:1.65}
-img{display:block;width:100%;height:100%;object-fit:cover}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:Inter,"Noto Sans Devanagari","Nirmala UI",Arial,sans-serif;line-height:1.65}
+img{display:block;max-width:100%}
 a{color:inherit}
-.container{width:min(1160px,92%);margin:auto}
-.topbar{background:var(--forest);color:#f8f8e9;font-size:.9rem;padding:9px 0}
-.topbar .container{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.nav{position:sticky;top:0;z-index:20;background:rgba(255,253,246,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.navinner{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:76px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;letter-spacing:.04em;color:var(--forest);font-size:1.35rem}
-.logo{width:42px;height:42px;border-radius:14px;background:var(--green);display:grid;place-items:center;color:white;font-size:1.35rem}
-.navlinks{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.navlinks a{text-decoration:none;font-size:.92rem;font-weight:700;color:#45584d}
-.lang{border:1px solid #b9cdb8;background:white;border-radius:999px;padding:9px 14px;font-weight:800;color:var(--forest);cursor:pointer}
-.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:0;border-radius:999px;padding:13px 20px;font-weight:800;cursor:pointer;transition:.2s}
-.btn.primary{background:var(--lime);color:var(--forest)}
-.btn.dark{background:var(--forest);color:white}
-.btn.outline{border:1px solid #c5d5c2;color:var(--forest);background:transparent}
+button,a{ -webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+.lang-hi[hidden],.lang-en[hidden]{display:none!important}
+.topbar{background:var(--forest-deep);color:#eaf1e5;font-size:.83rem}
+.topbar-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:9px 0}
+.topbar-note{display:flex;align-items:center;gap:9px}
+.dot{width:7px;height:7px;background:var(--gold);border-radius:50%;display:inline-block}
+.header{position:sticky;top:0;z-index:20;background:rgba(248,247,240,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(221,229,217,.8)}
+.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{width:42px;height:42px;border-radius:14px;background:var(--forest);display:grid;place-items:center;color:var(--leaf);font-size:23px}
+.brand-copy strong{display:block;color:var(--forest);font-size:1.02rem;letter-spacing:-.02em}
+.brand-copy small{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.04em}
+.nav-links{display:flex;align-items:center;gap:26px}
+.nav-links a{text-decoration:none;font-size:.91rem;color:#45594A;font-weight:600}
+.nav-links a:hover{color:var(--green)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.lang-btn{border:1px solid #CBD7C7;background:#fff;color:var(--forest);border-radius:99px;padding:9px 13px;font-weight:700;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;border:0;border-radius:999px;padding:14px 20px;font-weight:750;font-size:.94rem;transition:transform .2s,box-shadow .2s,background .2s}
 .btn:hover{transform:translateY(-2px)}
-.hero{padding:54px 0 62px;background:linear-gradient(125deg,#f8f6e9 0%,#e8f0d9 58%,#d7e7cc 100%);overflow:hidden}
-.heroGrid{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center}
-.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#e2edcf;color:var(--green);padding:7px 12px;border-radius:999px;font-size:.83rem;font-weight:900;letter-spacing:.04em}
-h1{font-size:clamp(2.5rem,5.5vw,5rem);line-height:1.07;letter-spacing:-.045em;margin:18px 0;color:var(--forest)}
-h1 span{color:var(--green)}
-.lead{font-size:1.13rem;color:#52645a;max-width:650px}
-.heroActions{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0}
-.trustline{display:flex;gap:12px;align-items:center;color:var(--muted);font-size:.9rem;margin-top:16px}
-.heroPhoto{position:relative;min-height:440px;border-radius:34px;overflow:hidden;box-shadow:var(--shadow)}
-.heroPhoto img{position:absolute;inset:0}
-.photoLabel{position:absolute;left:18px;right:18px;bottom:18px;background:rgba(255,253,246,.94);padding:17px 20px;border-radius:20px;font-weight:800;color:var(--forest)}
-.photoLabel small{display:block;font-weight:500;color:var(--muted)}
-.section{padding:78px 0}
-.section.white{background:var(--paper)}
-.section.dark{background:var(--forest);color:#f6f6e9}
-.sectionHead{max-width:790px;margin-bottom:34px}
-.kicker{font-weight:900;color:var(--soil);font-size:.82rem;text-transform:uppercase;letter-spacing:.12em}
-.dark .kicker{color:var(--lime)}
-h2{font-size:clamp(2rem,4vw,3.35rem);line-height:1.13;margin:12px 0 14px;color:var(--forest);letter-spacing:-.035em}
-.dark h2{color:white}
-.sectionIntro{font-size:1.08rem;color:var(--muted);margin:0}
-.dark .sectionIntro{color:#d3dfd0}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 6px 24px rgba(30,48,40,.04)}
-.card h3{margin:8px 0 10px;color:var(--forest);font-size:1.22rem}
-.card p{margin:0;color:var(--muted)}
-.card ul{margin:12px 0 0;padding-left:20px;color:#506157}
-.card li{margin:7px 0}
-.problemIcon{width:48px;height:48px;border-radius:16px;background:#f4e7d8;display:grid;place-items:center;font-size:1.45rem}
-.problem{border-top:4px solid #d4a16d}
-.solution{border-top:4px solid var(--leaf)}
-.photoStrip{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:14px;margin:32px 0}
-.photoStrip figure{margin:0;height:230px;border-radius:20px;overflow:hidden;position:relative}
-.photoStrip figcaption{position:absolute;bottom:12px;left:12px;background:#fffdf0eF;padding:7px 11px;border-radius:999px;font-size:.82rem;font-weight:800;color:var(--forest)}
-.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:30px}
-.flowstep{background:#214d3e;border:1px solid #47745c;border-radius:18px;padding:17px 14px}
-.flowstep b{display:block;color:var(--lime);font-size:1.1rem;margin-bottom:7px}
-.flowstep span{color:#e1eadd;font-size:.9rem}
-.compare{overflow:hidden;border:1px solid var(--line);border-radius:24px;background:white}
-.compareHead{display:grid;grid-template-columns:1fr 1fr}
-.compareHead div{padding:19px 22px;font-weight:900}
-.compareHead div:first-child{background:#f3e9dc;color:#704a2e}
-.compareHead div:last-child{background:#e1efdc;color:var(--forest)}
-.compareRow{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
-.compareRow div{padding:18px 22px}
-.compareRow div:first-child{background:#fffaf3;color:#6b6258}
-.compareRow div:last-child{background:#fbfff7}
-.compareRow strong{display:block;margin-bottom:5px;color:var(--forest)}
-.callout{background:#fff3d9;border:1px solid #f0d69a;border-radius:20px;padding:20px 24px;color:#644c24;margin-top:22px}
-.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.benefit{background:#244f40;padding:20px;border-radius:20px}
-.benefit .num{font-size:1.7rem;color:var(--lime);font-weight:900}
-.benefit h3{color:white;margin:8px 0}
-.benefit p{color:#d7e2d4;margin:0;font-size:.94rem}
-.voiceBox{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:center;background:#e9f0dc;border-radius:30px;padding:30px}
-.voiceBox img{height:360px;border-radius:23px}
-.voiceBox h3{font-size:1.8rem;color:var(--forest);margin:0 0 10px}
-.voiceBox ul{padding-left:21px;color:#536257}
-.voiceBox li{margin:8px 0}
-.boundary{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
-.boundary li{margin:10px 0}
-.whyGrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
-.whyGrid img{height:390px;border-radius:28px}
-.taglist{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
-.tag{background:#e7efdc;color:var(--forest);padding:8px 12px;border-radius:999px;font-weight:800;font-size:.88rem}
-.cta{background:linear-gradient(120deg,#dcecae,#f3f1d9);border-radius:30px;padding:38px;display:flex;justify-content:space-between;align-items:center;gap:22px}
-.cta h2{margin-top:0;font-size:2.2rem}
-footer{background:#102f25;color:#d9e5d6;padding:38px 0}
-footer .container{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-footer a{color:var(--lime)}
-.small{font-size:.85rem;color:var(--muted)}
-.notice{font-size:.9rem;background:#f4f0e2;border-left:4px solid var(--gold);padding:14px 17px;border-radius:10px;color:#5f5948;margin-top:20px}
-[lang="en"]{display:none}
-body.english [lang="hi"]{display:none}
-body.english [lang="en"]{display:initial}
-body.english .block-en{display:block}
-[lang="hi"].block-hi{display:block}
-body.english .block-hi{display:none}
-@media(max-width:900px){.heroGrid,.whyGrid,.voiceBox{grid-template-columns:1fr}.heroPhoto{min-height:350px}.grid3{grid-template-columns:1fr 1fr}.benefits{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}.navlinks a{display:none}.photoStrip{grid-template-columns:1fr 1fr}.photoStrip figure:first-child{grid-column:span 2}}
-@media(max-width:580px){.section{padding:55px 0}.grid3,.grid2{grid-template-columns:1fr}.compareHead div,.compareRow div{padding:14px;font-size:.91rem}.benefits{grid-template-columns:1fr 1fr}.hero{padding-top:36px}.heroPhoto{min-height:300px}.cta{padding:25px;display:block}.cta .btn{margin-top:12px}.flow{grid-template-columns:1fr}.photoStrip figure{height:170px}}
+.btn-primary{background:var(--leaf);color:var(--forest-deep);box-shadow:0 8px 22px rgba(187,214,154,.18)}
+.btn-primary:hover{background:#c9dfa9}
+.btn-outline{border:1px solid rgba(255,255,255,.38);color:white;background:rgba(255,255,255,.08)}
+.btn-dark-outline{border:1px solid #C7D5C4;color:var(--forest);background:transparent}
+.hero{padding:30px 0 62px}
+.hero-shell{position:relative;overflow:hidden;min-height:590px;border-radius:34px;background:var(--forest);display:grid;grid-template-columns:1.02fr .98fr;box-shadow:var(--shadow)}
+.hero-copy{position:relative;z-index:2;padding:clamp(34px,5vw,68px);display:flex;flex-direction:column;justify-content:center;color:#F8F7F0}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;font-weight:800;color:var(--green)}
+.hero .eyebrow{color:var(--leaf)}
+.eyebrow:before{content:"";width:25px;height:2px;background:var(--gold);display:inline-block}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(2.3rem,4.7vw,4.35rem);line-height:1.19;letter-spacing:-.045em;margin:20px 0 18px;max-width:620px}
+.hero-copy p{font-size:clamp(1rem,1.35vw,1.13rem);color:#E0E9DC;max-width:520px;margin-bottom:26px}
+.hero-copy .engline{font-size:1.08rem;font-weight:800;color:#F4E5B9;margin-bottom:9px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.hero-note{font-size:.78rem!important;color:#BFCFC1!important;margin:22px 0 0!important}
+.hero-image{position:relative;min-height:440px}
+.hero-image img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.hero-image:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--forest) 0%,rgba(23,61,45,.28) 28%,rgba(16,43,32,.05) 100%),linear-gradient(0deg,rgba(16,43,32,.25),transparent 45%)}
+.photo-label{position:absolute;z-index:2;bottom:25px;right:25px;background:rgba(248,247,240,.93);color:var(--forest);padding:12px 16px;border-radius:14px;font-size:.82rem;font-weight:750;max-width:220px}
+.trust-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.trust-item{display:flex;align-items:center;gap:12px;padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:18px}
+.trust-icon{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:var(--mint);display:grid;place-items:center;color:var(--forest);font-size:18px}
+.trust-item strong{display:block;font-size:.9rem;color:var(--forest)}
+.trust-item span{display:block;font-size:.76rem;color:var(--muted);line-height:1.4}
+section{padding:82px 0}
+.section-head{max-width:720px;margin-bottom:34px}
+.section-head h2{font-size:clamp(1.9rem,3.2vw,3rem);line-height:1.22;letter-spacing:-.035em;color:var(--forest);margin:13px 0}
+.section-head p{color:var(--muted);font-size:1.02rem;margin-bottom:0}
+.challenge-section{background:#fff}
+.challenge-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.challenge{border:1px solid var(--line);border-radius:20px;padding:23px;background:linear-gradient(145deg,#fff,#FBFCF8);min-height:190px}
+.challenge .symbol{width:45px;height:45px;border-radius:14px;background:var(--mint);display:grid;place-items:center;font-size:22px;margin-bottom:17px}
+.challenge h3{font-size:1.04rem;color:var(--forest);margin-bottom:8px}
+.challenge p{font-size:.88rem;color:var(--muted);margin:0}
+.journey{background:var(--mint)}
+.journey-grid{display:grid;grid-template-columns:.88fr 1.12fr;gap:45px;align-items:center}
+.journey-photo{height:470px;border-radius:28px;overflow:hidden;position:relative;box-shadow:var(--shadow)}
+.journey-photo img{width:100%;height:100%;object-fit:cover}
+.photo-caption{position:absolute;bottom:18px;left:18px;right:18px;background:rgba(16,43,32,.88);color:white;padding:15px 17px;border-radius:15px;font-size:.86rem}
+.season-list{display:grid;gap:13px}
+.season{display:grid;grid-template-columns:52px 1fr;gap:15px;align-items:start;padding:17px 19px;border-radius:18px;background:rgba(255,255,255,.72);border:1px solid rgba(71,122,80,.14)}
+.season-num{height:42px;width:42px;border-radius:13px;background:var(--forest);color:var(--leaf);display:grid;place-items:center;font-weight:800}
+.season h3{color:var(--forest);margin:1px 0 4px;font-size:1rem}
+.season p{margin:0;color:var(--muted);font-size:.87rem}
+.method{background:var(--forest-deep);color:#F7F6EF}
+.method .section-head h2{color:#F7F6EF}
+.method .section-head p{color:#C6D5C8}
+.method .eyebrow{color:var(--leaf)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.step{border:1px solid rgba(210,229,202,.2);background:rgba(255,255,255,.045);padding:22px 18px;border-radius:18px}
+.step b{font-size:.74rem;color:var(--gold);letter-spacing:.08em}
+.step h3{font-size:1.02rem;margin:11px 0 7px;color:#F7F6EF}
+.step p{font-size:.82rem;color:#C6D5C8;margin:0}
+.step-arrow{color:var(--leaf);font-size:1.2rem;margin-top:14px}
+.field-section{background:var(--ivory)}
+.field-layout{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+.field-card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:27px;box-shadow:0 12px 36px rgba(25,55,38,.06)}
+.field-top{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:18px}
+.field-top h3{font-size:1.2rem;color:var(--forest);margin:0}
+.tag{background:var(--mint);color:var(--forest);font-size:.73rem;font-weight:800;padding:7px 10px;border-radius:999px}
+.field-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.metric{padding:15px;background:#F7F9F4;border-radius:15px}
+.metric small{display:block;color:var(--muted);font-size:.77rem}
+.metric strong{display:block;color:var(--forest);font-size:1.05rem;margin-top:4px}
+.metric .bar{height:5px;background:#E1E9DD;border-radius:9px;margin-top:10px;overflow:hidden}
+.metric .bar i{display:block;height:100%;background:var(--green);border-radius:9px}
+.field-note{font-size:.78rem;color:var(--muted);margin:15px 0 0}
+.example-card{border-radius:26px;overflow:hidden;background:var(--forest);color:#fff;display:flex;flex-direction:column}
+.example-card img{height:230px;width:100%;object-fit:cover}
+.example-copy{padding:25px}
+.example-copy .eyebrow{color:var(--leaf)}
+.example-copy h3{font-size:1.45rem;line-height:1.25;margin:12px 0}
+.example-copy p{color:#D7E2D6;font-size:.9rem;margin-bottom:12px}
+.example-disclaimer{font-size:.74rem!important;color:#C2D0C1!important;border-top:1px solid rgba(255,255,255,.16);padding-top:13px;margin:0!important}
+.roadmap{ padding: 20px;}
+.roadmap-section{background:#fff}
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.roadmap-item{padding:22px;border:1px solid var(--line);border-radius:20px;background:#FCFDF9}
+.roadmap-item .phase{font-size:.72rem;font-weight:850;color:var(--green);letter-spacing:.1em}
+.roadmap-item h3{font-size:1rem;color:var(--forest);margin:9px 0}
+.roadmap-item p{font-size:.85rem;color:var(--muted);margin:0}
+.promise{background:#EDEBDD}
+.promise-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.promise-box{background:#fff;border-radius:24px;padding:28px;border:1px solid #E2E1D4}
+.promise-list{display:grid;gap:13px;margin:0;padding:0;list-style:none}
+.promise-list li{display:flex;gap:12px;color:#4F6254;font-size:.91rem}
+.check{color:var(--green);font-weight:900}
+.cta{padding:70px 0}
+.cta-shell{border-radius:30px;background:linear-gradient(115deg,#234F37,#173D2D 70%);color:#fff;padding:clamp(30px,5vw,60px);display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;position:relative;overflow:hidden}
+.cta-shell:after{content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(221,239,203,.13);border-radius:50%;right:12%;top:-190px;box-shadow:0 0 0 45px rgba(221,239,203,.04),0 0 0 90px rgba(221,239,203,.025)}
+.cta-copy{position:relative;z-index:1;max-width:690px}
+.cta-copy .eyebrow{color:var(--leaf)}
+.cta-copy h2{font-size:clamp(1.8rem,3vw,2.8rem);line-height:1.2;margin:12px 0}
+.cta-copy p{color:#D9E4D7;margin:0}
+.cta-action{position:relative;z-index:1}
+.footer{background:var(--forest-deep);color:#DCE7DA;padding:34px 0}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:22px}
+.footer strong{color:white}
+.footer p{margin:4px 0 0;font-size:.8rem;color:#AFC1B0}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap}
+.footer-links a{font-size:.82rem;color:#DCE7DA;text-decoration:none}
+.footer-links a:hover{text-decoration:underline}
+@media(max-width:900px){
+ .nav-links{display:none}.hero-shell{grid-template-columns:1fr}.hero-image{min-height:330px;order:-1}.hero-image:before{background:linear-gradient(0deg,var(--forest) 0%,rgba(23,61,45,.05) 65%)}
+ .hero-copy{padding:34px}.trust-strip{grid-template-columns:1fr}.challenge-grid{grid-template-columns:repeat(2,1fr)}
+ .journey-grid{grid-template-columns:1fr}.journey-photo{height:330px}.steps{grid-template-columns:repeat(2,1fr)}.roadmap{grid-template-columns:repeat(2,1fr)}
+ .field-layout{grid-template-columns:1fr}.promise-grid{grid-template-columns:1fr}.cta-shell{grid-template-columns:1fr}
+}
+@media(max-width:540px){
+ .wrap{width:min(var(--max),calc(100% - 28px))}.topbar-inner{font-size:.72rem}.topbar-note{max-width:70%}
+ .nav{min-height:68px}.brand-mark{width:36px;height:36px}.brand-copy strong{font-size:.9rem}.brand-copy small{font-size:.64rem}
+ .nav-actions .btn{display:none}.hero{padding:16px 0 40px}.hero-shell{border-radius:24px}.hero-image{min-height:245px}.hero-copy{padding:26px 22px 30px}
+ h1{font-size:2.25rem}.hero-buttons .btn{width:100%}.photo-label{right:13px;bottom:13px;font-size:.72rem}
+ section{padding:58px 0}.challenge-grid{gap:10px}.challenge{padding:17px;min-height:0}.challenge h3{font-size:.93rem}.challenge p{font-size:.8rem}
+ .steps{grid-template-columns:1fr}.step{padding:18px}.roadmap{grid-template-columns:1fr}.field-card{padding:19px}.field-metrics{gap:8px}.metric{padding:12px}
+ .cta{padding:42px 0}.cta-shell{padding:27px 22px;border-radius:23px}.footer-inner{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* V9 editorial expansion: keep the approved visual language */
+.story-section{padding:88px 0}
+.story-section.alt{background:#eef2e8}
+.story-heading{max-width:820px;margin:0 auto 34px;text-align:center}
+.story-heading h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.15;color:var(--forest);letter-spacing:-.04em;margin:12px 0 18px}
+.story-heading p{font-size:1.08rem;color:var(--muted);margin:0}
+.story-split{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.story-photo{position:relative;min-height:350px;border-radius:28px;overflow:hidden;background:#dce6d4}
+.story-photo img{width:100%;height:100%;min-height:350px;object-fit:cover}
+.story-photo .photo-tag{position:absolute;left:18px;bottom:18px;background:rgba(16,43,32,.88);color:white;padding:10px 15px;border-radius:14px;font-size:.9rem}
+.story-copy h3{font-size:1.65rem;line-height:1.25;color:var(--forest);margin:0 0 14px}
+.story-copy p{color:#526457;font-size:1.02rem}
+.story-copy ul{padding-left:20px;color:#526457}
+.story-copy li{margin:9px 0}
+.story-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.story-card{background:white;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 12px 35px rgba(24,53,37,.06)}
+.story-card img{width:100%;height:205px;object-fit:cover}
+.story-card-body{padding:22px}
+.story-card h3{color:var(--forest);margin:0 0 9px;font-size:1.2rem}
+.story-card p{color:var(--muted);margin:0}
+.story-card .mini-label{color:#8b6a24;font-weight:800;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.story-band{background:var(--forest);color:#f5f4e9;border-radius:30px;padding:38px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.story-band h2{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.15;margin:10px 0;color:white}
+.story-band p{color:#dce8d8}
+.story-band img{width:100%;height:270px;object-fit:cover;border-radius:20px}
+.story-compare{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.compare-panel{border-radius:22px;padding:25px;background:white;border:1px solid var(--line)}
+.compare-panel.future{background:#e1ecd8;border-color:#c6d8bc}
+.compare-panel h3{margin:0 0 12px;color:var(--forest)}
+.compare-panel p{color:#56675a;margin:8px 0}
+.compare-panel strong{color:var(--forest)}
+.story-note{font-size:.88rem;color:var(--muted);margin-top:18px}
+.stage-list{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stage-step{border-top:4px solid var(--gold);background:white;border-radius:0 0 18px 18px;padding:20px}
+.stage-step b{display:block;color:var(--forest);margin-bottom:8px}
+.field-concept{background:#fff;border:1px solid var(--line);border-radius:28px;padding:28px}
+.field-top{display:flex;justify-content:space-between;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:18px}
+.field-top h3{margin:0;color:var(--forest)}
+.field-status{font-size:.78rem;background:#f7ecd2;color:#76581d;border-radius:99px;padding:7px 12px;font-weight:800}
+.field-data{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.field-data div{background:#f4f6ef;border-radius:14px;padding:16px}
+.field-data small{display:block;color:var(--muted);margin-bottom:5px}
+.field-data strong{color:var(--forest);font-size:1.02rem}
+@media(max-width:800px){.story-split,.story-band{grid-template-columns:1fr}.story-cards{grid-template-columns:1fr 1fr}.stage-list{grid-template-columns:1fr 1fr}.field-data{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.story-section{padding:58px 0}.story-cards,.story-compare,.stage-list{grid-template-columns:1fr}.story-band{padding:24px}.story-photo,.story-photo img{min-height:260px}}
+
+
+.detailed-explanation{max-width:920px;margin:28px auto 0;padding:24px 28px;background:rgba(255,255,255,.72);border-left:4px solid var(--gold);border-radius:0 18px 18px 0}
+.detailed-explanation p{font-size:1.06rem;line-height:1.95;color:#405748;margin:0 0 14px}
+.detailed-explanation p:last-child{margin-bottom:0}
+.story-section .story-heading p{line-height:1.9}
+.story-card p{line-height:1.85}
+@media(max-width:600px){.detailed-explanation{padding:18px;margin-top:20px}.detailed-explanation p{font-size:1rem;line-height:1.85}}
+
+/* Additional AGRIOS explainer: detailed, readable, and consistent with the existing page */
+.agrios-deep-dive { background: linear-gradient(180deg, #f7f5e9 0%, #fffdf6 100%); }
+.agrios-deep-dive .agrios-detail-list { max-width: 1020px; margin: 2.4rem auto 0; border-top: 1px solid rgba(40,76,48,.18); }
+.agrios-deep-dive .agrios-detail { display: grid; grid-template-columns: 58px minmax(0,1fr); gap: 1.25rem; padding: 1.65rem 0; border-bottom: 1px solid rgba(40,76,48,.18); }
+.agrios-deep-dive .detail-number { color: #9a772e; font-size: .92rem; font-weight: 800; letter-spacing: .08em; padding-top: .25rem; }
+.agrios-deep-dive .agrios-detail h3 { color: #214b31; margin: 0 0 .7rem; font-size: clamp(1.12rem, 2vw, 1.45rem); }
+.agrios-deep-dive .agrios-detail p { max-width: 850px; line-height: 1.85; margin: .55rem 0 0; color: #414b40; }
+.agrios-deep-dive .agrios-principle { margin: 2.5rem auto 0; max-width: 1020px; padding: clamp(1.4rem,3vw,2.4rem); border-left: 4px solid #b99a4a; background: #e8eddf; border-radius: 0 18px 18px 0; }
+.agrios-deep-dive .agrios-principle h3 { color: #214b31; font-size: clamp(1.25rem,2.4vw,1.8rem); line-height: 1.5; margin: .55rem 0 1rem; }
+.agrios-deep-dive .agrios-principle p { line-height: 1.8; margin: .6rem 0 0; color: #414b40; }
+@media (max-width: 640px) {
+ .agrios-deep-dive .agrios-detail { grid-template-columns: 34px minmax(0,1fr); gap: .75rem; padding: 1.25rem 0; }
+}
+
+/* V12: detailed AGRIOS public information, aligned with existing V11 palette */
+.agrios-v12-addition { background:#fffdf6; }
+.agrios-v12-addition:nth-of-type(even) { background:#f4f3e7; }
+.agrios-v12-addition .agrios-public-details { max-width:960px; margin:1.7rem auto 0; padding:1.5rem clamp(1rem,3vw,2rem); background:#e8eddf; border-radius:16px; }
+.agrios-v12-addition .agrios-public-details h3 { color:#214b31; font-size:clamp(1.1rem,2vw,1.4rem); margin:0 0 .8rem; }
+.agrios-v12-addition .agrios-public-details ul { margin:.4rem 0 0; padding-left:1.35rem; }
+.agrios-v12-addition .agrios-public-details li { color:#414b40; line-height:1.8; margin:.4rem 0; }
+.agrios-v12-addition .agrios-note { max-width:960px; margin:1.2rem auto 0; color:#66705e; line-height:1.75; }
 </style>
 </head>
 <body>
-<div class="topbar"><div class="container">
-<span lang="hi">किसान-केंद्रित कृषि शोध • भारत</span><span lang="en">Farmer-first agricultural research • India</span>
-<span lang="hi">साफ जानकारी • कोई पक्का मुनाफ़ा दावा नहीं</span><span lang="en">Clear information • No guaranteed-profit claims</span>
-</div></div>
-<header class="nav"><div class="container navinner">
-<a class="brand" href="#"><span class="logo">🌱</span> AGRIOS</a>
-<nav class="navlinks"><a href="#problems"><span lang="hi">समस्याएँ</span><span lang="en">Problems</span></a><a href="#solutions"><span lang="hi">समाधान</span><span lang="en">Solutions</span></a><a href="#how"><span lang="hi">AGRIOS कैसे</span><span lang="en">How AGRIOS</span></a><a href="#principles"><span lang="hi">हमारे नियम</span><span lang="en">Our principles</span></a></nav>
-<button class="lang" id="langToggle" type="button" aria-label="Switch language">English</button>
-</div></header>
-
+<div class="topbar">
+<div class="wrap topbar-inner">
+<div class="topbar-note"><span class="dot"></span><span class="lang-hi">किसान की बात, खेती की समझ</span><span class="lang-en" hidden="">Farmer voices. Practical farm understanding.</span></div>
+<span class="lang-hi">एक किसान-केंद्रित पहल</span><span class="lang-en" hidden="">A farmer-first initiative</span>
+</div>
+</div>
+<header class="header">
+<nav aria-label="Main navigation" class="wrap nav">
+<a aria-label="Homepage" class="brand" href="#home">
+<span class="brand-mark">✦</span>
+<span class="brand-copy"><strong class="lang-hi">खेती के फैसले</strong><strong class="lang-en" hidden="">Farm Decisions</strong><small class="lang-hi">जानकारी • समझ • भरोसा</small><small class="lang-en" hidden="">Information • Context • Trust</small></span>
+</a>
+<div class="nav-links">
+<a href="#challenges"><span class="lang-hi">किसान की चुनौतियां</span><span class="lang-en" hidden="">Farm challenges</span></a>
+<a href="#approach"><span class="lang-hi">हमारा तरीका</span><span class="lang-en" hidden="">Our approach</span></a>
+<a href="#roadmap"><span class="lang-hi">आगे की योजना</span><span class="lang-en" hidden="">Our roadmap</span></a>
+</div>
+<div class="nav-actions">
+<button aria-label="Switch language" class="lang-btn" id="languageToggle" type="button">English</button>
+<a class="btn btn-primary" href="farmer-survey.html"><span class="lang-hi">अपनी बात बताएं ↗</span><span class="lang-en" hidden="">Share your voice ↗</span></a>
+</div>
+</nav>
+</header>
 <main>
-<section class="hero"><div class="container heroGrid">
+<!-- Expanded public-facing explanation -->
+<section class="hero" id="home">
+<div class="wrap">
+<div class="hero-shell">
+<div class="hero-copy">
+<span class="eyebrow"><span class="lang-hi">किसान-केंद्रित पहल</span><span class="lang-en" hidden="">Farmer-first initiative</span></span>
+<h1 class="lang-hi">खेती के फैसले,<br/>अब थोड़ी और<br/><span style="color:var(--leaf)">समझदारी से।</span></h1>
+<h1 class="lang-en" hidden="">Farm decisions,<br/>with a little more<br/><span style="color:var(--leaf)">clarity.</span></h1>
+<p class="lang-hi">मौसम, पानी, फसल की परेशानी या बढ़ता खर्च—खेती में हर फैसला मायने रखता है। हमारा उद्देश्य है कि आपके खेत से जुड़ी उपयोगी जानकारी और व्यावहारिक समझ एक जगह मिले, ताकि आप अपने खेत के लिए बेहतर फैसले ले सकें।</p>
+<p class="lang-en" hidden="">Weather, water, crop problems and rising costs—every farm decision matters. Our aim is to bring useful field information and practical knowledge together, helping you make better-informed decisions for your farm.</p>
+<p class="engline lang-hi">Better information. Better farm decisions.</p>
+<p class="engline lang-en" hidden="">खेती को समझने के लिए, सही जानकारी के साथ।</p>
+<div class="hero-buttons">
+<a class="btn btn-primary" href="farmer-survey.html"><span class="lang-hi">अपनी खेती की समस्या बताएं ↗</span><span class="lang-en" hidden="">Tell us your farm challenge ↗</span></a>
+<a class="btn btn-outline" href="#approach"><span class="lang-hi">हमारा तरीका जानें ↓</span><span class="lang-en" hidden="">Explore our approach ↓</span></a>
+</div>
+<p class="hero-note lang-hi">आपकी बात सुनने और खेती की वास्तविक जरूरतों को समझने से शुरुआत।</p>
+<p class="hero-note lang-en" hidden="">Starting by listening to farmers and understanding real needs.</p>
+</div>
+<div class="hero-image">
+<img alt="हरी फसल और खेतों का खुला दृश्य" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/>
+<div class="photo-label lang-hi">हर खेत की अपनी कहानी होती है।</div><div class="photo-label lang-en" hidden="">Every farm has its own story.</div>
+</div>
+</div>
+<div class="trust-strip">
+<div class="trust-item"><div class="trust-icon">⌁</div><div><strong class="lang-hi">खेत का संदर्भ</strong><strong class="lang-en" hidden="">Field context</strong><span class="lang-hi">मिट्टी, पानी, मौसम और फसल</span><span class="lang-en" hidden="">Soil, water, weather and crop</span></div></div>
+<div class="trust-item"><div class="trust-icon">◎</div><div><strong class="lang-hi">काम की जानकारी</strong><strong class="lang-en" hidden="">Useful information</strong><span class="lang-hi">समझने और तुलना करने में मदद</span><span class="lang-en" hidden="">Support to understand and compare</span></div></div>
+<div class="trust-item"><div class="trust-icon">♧</div><div><strong class="lang-hi">किसान का निर्णय</strong><strong class="lang-en" hidden="">Farmer stays in control</strong><span class="lang-hi">फैसला आपका, जानकारी साथ में</span><span class="lang-en" hidden="">Your choice, supported by context</span></div></div>
+</div>
+</div>
+</section><section class="story-section" id="about-agrios">
+<div class="wrap">
+<div class="story-band"><div><span class="eyebrow lang-hi" style="color:#d9bd78">AGRIOS को समझें</span><span class="eyebrow lang-en" hidden="" style="color:#d9bd78">Meet AGRIOS</span><h2 class="lang-hi">AGRIOS क्या है?</h2><h2 class="lang-en" hidden="">What is AGRIOS?</h2><p class="lang-hi">AGRIOS खेती के लिए एक विकसित की जा रही कृषि-समझ और निर्णय-सहायता पहल है। इसका उद्देश्य किसान को खेत, फसल, मौसम, संसाधन और खेती के खर्च से जुड़ी जानकारी को बेहतर ढंग से समझने में मदद करना है—ताकि किसान अपने अनुभव और भरोसेमंद जानकारी के आधार पर फैसला कर सके।</p><p class="lang-en" hidden="">AGRIOS is a developing agricultural understanding and decision-support initiative. It aims to help farmers make sense of field, crop, weather, resource and farm-cost information—so they can decide using their own experience and reliable information.</p><p class="lang-hi">यह केवल एक ऐप का विचार नहीं; लक्ष्य है खेती की जरूरतों को ध्यान से समझकर उपयोगी, जिम्मेदार और धीरे-धीरे बेहतर होने वाला सहारा बनाना।</p><p class="lang-en" hidden="">It is more than an app concept: the goal is to understand farming needs and build useful, responsible support step by step.</p></div><img alt="खुले खेत और खेती का भविष्य" src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/></div>
+<div class="story-split" style="margin-top:35px"><div class="story-photo"><img alt="किसान और फसल" src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/></div><div class="story-copy"><h3 class="lang-hi">AGRIOS में लोगों की रुचि क्यों हो सकती है?</h3><h3 class="lang-en" hidden="">Why might AGRIOS matter to farmers?</h3><p class="lang-hi">क्योंकि खेती के फैसले एक-दूसरे से जुड़े हैं। मौसम का असर सिंचाई पर, सिंचाई का असर लागत पर, फसल की स्थिति का असर काम की योजना पर और बाजार का असर अगली फसल के चुनाव पर पड़ सकता है। AGRIOS इसी जुड़ाव को आसान भाषा में सामने लाने की दिशा में काम करना चाहता है।</p><p class="lang-en" hidden="">Farm decisions are connected: weather affects irrigation, irrigation affects costs, crop condition affects work plans, and markets may influence the next crop. AGRIOS aims to make these connections easier to understand.</p><ul><li class="lang-hi">किसान की जरूरत से शुरुआत</li><li class="lang-hi">एक खेत की पूरी कहानी समझने की दिशा</li><li class="lang-hi">फैसले के पीछे का संदर्भ बताने का प्रयास</li><li class="lang-hi">धीरे-धीरे, जांच के साथ विकास</li><li class="lang-en" hidden="">Start with farmer needs</li><li class="lang-en" hidden="">Understand a field as a whole</li><li class="lang-en" hidden="">Show context behind decisions</li><li class="lang-en" hidden="">Develop gradually and validate</li></ul></div></div>
+</div>
+<div class="story-copy detailed-explanation"><p class="lang-hi">AGRIOS नाम के पीछे विचार है—खेती को अलग-अलग सूचनाओं के बजाय एक जुड़े हुए काम के रूप में समझना। यह एक कृषि-केंद्रित पहल है जो किसान की जरूरतों को समझकर भविष्य में उपयोगी डिजिटल सहायता विकसित करना चाहती है। इसका ध्यान खेत की स्थिति, फसल, मौसम, पानी, संसाधन, खेती के काम और लागत जैसे विषयों को किसान के संदर्भ में देखने पर है। AGRIOS का उद्देश्य किसान को आदेश देना नहीं, बल्कि उसके सामने जानकारी और विकल्प स्पष्ट करना है। यह अभी अनुसंधान और विकास की यात्रा में है; वेबसाइट पर बताए गए भविष्य के विचारों को तैयार या उपलब्ध सेवा न समझें।</p><p class="lang-en" hidden="True">The idea behind AGRIOS is to view farming as a connected activity rather than a collection of isolated information. It is an agriculture-focused initiative seeking to understand farmer needs and develop useful digital support over time. Its public purpose is to explore how field conditions, crops, weather, water, resources, farm operations and costs can be understood in a farmer's context. AGRIOS is not meant to command the farmer, but to make information and choices clearer. It is still on a research and development journey; future ideas described here should not be mistaken for released services.</p></div></section><section class="story-section agrios-deep-dive" id="agrios-more">
+<div class="wrap">
+<div class="story-heading">
+<span class="eyebrow lang-hi">AGRIOS को और करीब से जानें</span>
+<span class="eyebrow lang-en" hidden="">Explore AGRIOS in more depth</span>
+<h2 class="lang-hi">AGRIOS सिर्फ एक फीचर नहीं—खेती को समझने का एक पूरा नजरिया है।</h2>
+<h2 class="lang-en" hidden="">AGRIOS is not just one feature—it is a way of understanding the farm.</h2>
+<p class="lang-hi">खेती में कोई फैसला अकेले नहीं आता। बुवाई का चुनाव मिट्टी, पानी, मौसम, बीज, लागत, उपलब्ध मशीन और बाजार की स्थिति से जुड़ता है। AGRIOS का विचार इन अलग-अलग बातों को एक साथ देखने योग्य बनाना है। इसका उद्देश्य किसान को ज्यादा जानकारी से उलझाना नहीं, बल्कि जरूरी जानकारी को सही संदर्भ में समझने में मदद करना है।</p>
+<p class="lang-en" hidden="">Farm decisions rarely stand alone. A sowing choice connects with soil, water, weather, seed, costs, machinery and market conditions. AGRIOS aims to bring these separate pieces into a more connected view—not overwhelm farmers with more information, but help them understand what matters in context.</p>
+</div>
+<div class="agrios-detail-list">
+<article class="agrios-detail">
+<span class="detail-number">01</span>
 <div>
-<div class="eyebrow"><span lang="hi">🌾 खेती के फैसलों को बेहतर बनाने की पहल</span><span lang="en">🌾 A farmer-first farming intelligence initiative</span></div>
-<h1><span lang="hi">खेत की सही समझ।<br>बेहतर फैसला।</span><span lang="en">Understand the field.<br><span>Make a better decision.</span></span></h1>
-<p class="lead" lang="hi">AGRIOS एक कृषि ऑपरेटिंग सिस्टम की परिकल्पना है—जो खेत, मौसम, मिट्टी, पानी, फसल, खर्च और बाजार की जानकारी को जोड़कर किसान को सोच-समझकर फैसले लेने में मदद करने के लिए बनाया जा रहा है।</p>
-<p class="lead" lang="en">AGRIOS is being designed as an Agricultural Operating System—bringing together field, weather, soil, water, crop, cost and market information to help farmers make more informed decisions.</p>
-<div class="heroActions"><a class="btn dark" href="farmer-survey.html"><span lang="hi">किसान सर्वे में भाग लें →</span><span lang="en">Take the farmer survey →</span></a><a class="btn outline" href="#how"><span lang="hi">AGRIOS कैसे काम करेगा</span><span lang="en">How AGRIOS is designed</span></a></div>
-<div class="trustline"><span>●</span><span lang="hi">अभी शोध और विकास का चरण • किसान की राय महत्वपूर्ण</span><span lang="en">Research and development stage • Farmer feedback matters</span></div>
+<h3 class="lang-hi">हर खेत की अपनी पहचान</h3><h3 class="lang-en" hidden="">Give every field its own context</h3>
+<p class="lang-hi">एक ही गांव में दो खेतों की मिट्टी, पानी, ऊंचाई, पिछली फसल और सिंचाई की सुविधा अलग हो सकती है। AGRIOS की दिशा यह है कि खेत को केवल एक नाम या एक एकड़ के आंकड़े से नहीं, बल्कि उसकी अपनी जानकारी और इतिहास के साथ समझा जाए। किसान अलग-अलग खेतों के रिकॉर्ड देख सके और जहां जरूरी हो, उनके बीच अंतर समझ सके।</p>
+<p class="lang-en" hidden="">Two fields in the same village can differ in soil, water, elevation, previous crop and irrigation access. AGRIOS is being shaped around field-specific context—not just a field name or acreage. The idea is to keep each field's records distinct and make meaningful differences easier to notice.</p>
 </div>
-<div class="heroPhoto"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85" alt="Wide green agricultural fields"><div class="photoLabel"><span lang="hi">हर खेत अलग है। हर फैसला संदर्भ के साथ।</span><span lang="en">Every field is different. Every decision needs context.</span><small>AGRIOS • Field-first agricultural intelligence</small></div></div>
-</div></section>
-
-<section class="section white" id="problems"><div class="container">
-<div class="sectionHead"><div class="kicker"><span lang="hi">01 / पहले समस्या</span><span lang="en">01 / Start with the problem</span></div>
-<h2><span lang="hi">किसान को रोज़ जिन वास्तविक चुनौतियों का सामना करना पड़ता है</span><span lang="en">Real problems farmers face in everyday farming</span></h2>
-<p class="sectionIntro" lang="hi">हर समस्या हर किसान के खेत में नहीं होती। क्षेत्र, फसल, मौसम, मिट्टी और संसाधनों के अनुसार स्थिति बदलती है।</p><p class="sectionIntro" lang="en">Not every problem affects every farm. Conditions vary by region, crop, season, soil and available resources.</p></div>
-<div class="grid3">
-<article class="card problem"><div class="problemIcon">🌦️</div><h3><span lang="hi">मौसम की अनिश्चितता</span><span lang="en">Uncertain weather</span></h3><ul><li lang="hi">बारिश, गर्मी, पाला या तेज़ हवा का समय बदल सकता है।</li><li lang="en">Rain, heat, frost or strong winds can arrive unexpectedly.</li><li lang="hi">गलत समय पर सिंचाई, छिड़काव या कटाई से नुकसान का जोखिम।</li><li lang="en">Poor timing of irrigation, spraying or harvest can increase risk.</li></ul></article>
-<article class="card problem"><div class="problemIcon">🧪</div><h3><span lang="hi">मिट्टी और पानी की जानकारी</span><span lang="en">Soil and water uncertainty</span></h3><ul><li lang="hi">मिट्टी की स्थिति और पानी की गुणवत्ता हर जगह समान नहीं।</li><li lang="en">Soil condition and water quality differ from farm to farm.</li><li lang="hi">लवणीय पानी या असंतुलित पोषण फसल को प्रभावित कर सकता है।</li><li lang="en">Salinity or nutrient imbalance may affect crop performance.</li></ul></article>
-<article class="card problem"><div class="problemIcon">💸</div><h3><span lang="hi">बढ़ती लागत, अनिश्चित कमाई</span><span lang="en">Rising costs, uncertain returns</span></h3><ul><li lang="hi">बीज, खाद, दवा, डीज़ल, मजदूरी और मशीन का खर्च।</li><li lang="en">Seed, fertilizer, chemicals, fuel, labour and machinery costs.</li><li lang="hi">फसल बेचने के समय कीमत और खरीदार की अनिश्चितता।</li><li lang="en">Uncertain prices and buyers at the time of sale.</li></ul></article>
-<article class="card problem"><div class="problemIcon">🐛</div><h3><span lang="hi">कीट, रोग और गलत पहचान</span><span lang="en">Pests, disease and misdiagnosis</span></h3><ul><li lang="hi">एक जैसे लक्षण अलग कारणों से हो सकते हैं।</li><li lang="en">Similar symptoms can have different causes.</li><li lang="hi">बिना पुष्टि के दवा देना खर्च और जोखिम बढ़ा सकता है।</li><li lang="en">Unverified treatment can add cost and risk.</li></ul></article>
-<article class="card problem"><div class="problemIcon">🚜</div><h3><span lang="hi">काम और संसाधनों का तालमेल</span><span lang="en">Timing and resource coordination</span></h3><ul><li lang="hi">सिंचाई, मजदूर, मशीन और खेत के काम को समय पर जोड़ना कठिन।</li><li lang="en">Coordinating irrigation, labour, machinery and field tasks is difficult.</li><li lang="hi">एक खेत की जानकारी दूसरे खेत से अलग हो सकती है।</li><li lang="en">Each plot may need a different plan.</li></ul></article>
-<article class="card problem"><div class="problemIcon">📚</div><h3><span lang="hi">जानकारी बिखरी हुई</span><span lang="en">Information is scattered</span></h3><ul><li lang="hi">मौसम, मंडी, मिट्टी और खर्च अलग-अलग जगह मिलते हैं।</li><li lang="en">Weather, market, soil and cost data live in separate places.</li><li lang="hi">फैसले का कारण और बाद का परिणाम अक्सर दर्ज नहीं होता।</li><li lang="en">The reason for a decision and its outcome may not be recorded.</li></ul></article>
+</article>
+<article class="agrios-detail">
+<span class="detail-number">02</span>
+<div>
+<h3 class="lang-hi">फसल का पूरा सफर</h3><h3 class="lang-en" hidden="">Follow the crop through its season</h3>
+<p class="lang-hi">फसल की कहानी बुवाई से शुरू होकर कटाई पर खत्म नहीं होती। जमीन की तैयारी, बुवाई, शुरुआती बढ़वार, पोषण, सिंचाई, कीट या रोग की निगरानी, कटाई और अगली फसल की तैयारी—हर चरण में अलग सवाल आते हैं। AGRIOS का लक्ष्य इन चरणों को एक जुड़े हुए खेती-कैलेंडर और खेत के रिकॉर्ड में समझने योग्य बनाना है।</p>
+<p class="lang-en" hidden="">A crop's journey does not begin and end with sowing and harvest alone. Land preparation, sowing, early growth, nutrition, irrigation, pest or disease monitoring, harvest and next-season preparation each bring different questions. AGRIOS aims to organise these stages into a connected crop-season view and farm record.</p>
 </div>
-<div class="photoStrip">
-<figure><img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=900&q=80" alt="Farmer working in crop field"><figcaption><span lang="hi">खेत का वास्तविक काम</span><span lang="en">Real field work</span></figcaption></figure>
-<figure><img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=700&q=80" alt="Growing crops"><figcaption><span lang="hi">फसल की स्थिति</span><span lang="en">Crop condition</span></figcaption></figure>
-<figure><img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=700&q=80" alt="Rural landscape"><figcaption><span lang="hi">हर क्षेत्र अलग</span><span lang="en">Every region differs</span></figcaption></figure>
+</article>
+<article class="agrios-detail">
+<span class="detail-number">03</span>
+<div>
+<h3 class="lang-hi">मिट्टी और पानी को फैसले का हिस्सा बनाना</h3><h3 class="lang-en" hidden="">Bring soil and water into the decision</h3>
+<p class="lang-hi">मिट्टी की बनावट, पोषक तत्व, पानी की उपलब्धता और पानी की गुणवत्ता खेती के विकल्पों को प्रभावित कर सकती है। AGRIOS का उद्देश्य उपलब्ध जांच-रिपोर्ट, किसान के अनुभव और खेत के रिकॉर्ड को साथ रखकर इन बातों को समझने में मदद करना है। जहां परीक्षण जरूरी हो, वहां केवल अनुमान को जांच का विकल्प नहीं माना जाएगा।</p>
+<p class="lang-en" hidden="">Soil texture, nutrients, water availability and water quality can influence farm choices. AGRIOS aims to help interpret available test reports, farmer observations and field records together. Where testing is needed, a guess should never be presented as a substitute for a proper test.</p>
 </div>
-</div></section>
-
-<section class="section" id="solutions"><div class="container">
-<div class="sectionHead"><div class="kicker"><span lang="hi">02 / व्यावहारिक समाधान</span><span lang="en">02 / Practical solutions</span></div>
-<h2><span lang="hi">समस्या के अनुसार छोटा, समझने योग्य और उपयोगी कदम</span><span lang="en">Small, understandable actions matched to the problem</span></h2>
-<p class="sectionIntro" lang="hi">तकनीक अकेले समस्या नहीं सुलझाती। सही स्थानीय जानकारी, किसान का अनुभव, विशेषज्ञ सलाह और समय पर कार्रवाई साथ चाहिए।</p><p class="sectionIntro" lang="en">Technology alone does not solve a farm problem. Local information, farmer experience, expert advice and timely action must work together.</p></div>
-<div class="grid3">
-<article class="card solution"><h3>🌦️ <span lang="hi">मौसम के आधार पर योजना</span><span lang="en">Weather-aware planning</span></h3><ul><li lang="hi">स्थानीय पूर्वानुमान और चेतावनी देखें।</li><li lang="en">Review local forecasts and alerts.</li><li lang="hi">काम से पहले बारिश, हवा और तापमान की जाँच करें।</li><li lang="en">Check rain, wind and temperature before field operations.</li></ul></article>
-<article class="card solution"><h3>🧪 <span lang="hi">मिट्टी-पानी की जाँच</span><span lang="en">Soil and water testing</span></h3><ul><li lang="hi">जहाँ संभव हो, परीक्षण रिपोर्ट और खेत का इतिहास जोड़ें।</li><li lang="en">Use test reports and field history where available.</li><li lang="hi">अनुमान को परीक्षण का विकल्प न मानें।</li><li lang="en">Do not treat an estimate as a substitute for testing.</li></ul></article>
-<article class="card solution"><h3>💰 <span lang="hi">खर्च और विकल्प की तुलना</span><span lang="en">Compare costs and options</span></h3><ul><li lang="hi">इनपुट, मजदूरी, पानी और मशीन का खर्च लिखें।</li><li lang="en">Record input, labour, water and machinery costs.</li><li lang="hi">कई विकल्पों का अनुमानित खर्च और जोखिम तुलना करें।</li><li lang="en">Compare estimated cost and risk across options.</li></ul></article>
-<article class="card solution"><h3>🔎 <span lang="hi">फसल समस्या की जाँच</span><span lang="en">Crop issue investigation</span></h3><ul><li lang="hi">फोटो, फसल, अवस्था, खेत और लक्षण दर्ज करें।</li><li lang="en">Capture photo, crop, stage, field and symptoms.</li><li lang="hi">संभावित कारण और अनिश्चितता दिखाएँ; ज़रूरत पर विशेषज्ञ से पुष्टि।</li><li lang="en">Show possible causes and uncertainty; seek expert confirmation when needed.</li></ul></article>
-<article class="card solution"><h3>📅 <span lang="hi">खेत के काम का रिकॉर्ड</span><span lang="en">Farm activity records</span></h3><ul><li lang="hi">बुवाई, सिंचाई, छिड़काव और कटाई का रिकॉर्ड रखें।</li><li lang="en">Log sowing, irrigation, spraying and harvest.</li><li lang="hi">अगले मौसम में सीखने के लिए रिकॉर्ड उपयोग करें।</li><li lang="en">Use records to learn for the next season.</li></ul></article>
-<article class="card solution"><h3>📈 <span lang="hi">बाजार और बिक्री की तैयारी</span><span lang="en">Market and sale preparation</span></h3><ul><li lang="hi">उपलब्ध मंडी भाव, गुणवत्ता और परिवहन लागत देखें।</li><li lang="en">Review available prices, quality and transport costs.</li><li lang="hi">एक ही भाव या खरीदार पर निर्भरता समझें।</li><li lang="en">Understand dependence on one price or buyer.</li></ul></article>
+</article>
+<article class="agrios-detail">
+<span class="detail-number">04</span>
+<div>
+<h3 class="lang-hi">फसल की परेशानी में प्रमाण और सावधानी</h3><h3 class="lang-en" hidden="">Crop concerns: evidence before certainty</h3>
+<p class="lang-hi">पत्तियों पर धब्बे, पीला पड़ना या पौधे का कमजोर होना कई कारणों से हो सकता है। तस्वीर अकेले हमेशा पूरी वजह नहीं बताती। AGRIOS की Crop Doctor दिशा में लक्षणों को दर्ज करना, संभावित कारणों को अलग रखना, जरूरी अतिरिक्त जानकारी पूछना और अनिश्चितता साफ बताना महत्वपूर्ण है। गंभीर या अस्पष्ट स्थिति में कृषि विशेषज्ञ की जांच जरूरी हो सकती है।</p>
+<p class="lang-en" hidden="">Leaf spots, yellowing or weak growth can have several causes; a photograph may not tell the whole story. The Crop Doctor direction within AGRIOS focuses on recording observations, keeping possible causes distinct, asking for missing context and stating uncertainty clearly. Serious or unclear cases may require an agronomist's examination.</p>
 </div>
-</div></section>
-
-<section class="section dark" id="how"><div class="container">
-<div class="sectionHead"><div class="kicker"><span lang="hi">03 / AGRIOS इन समस्याओं से कैसे जुड़ता है</span><span lang="en">03 / How AGRIOS connects to these problems</span></div>
-<h2><span lang="hi">अलग-अलग जानकारी को खेत के फैसले में जोड़ने का उद्देश्य</span><span lang="en">The goal: turn scattered information into a farm decision</span></h2>
-<p class="sectionIntro" lang="hi">AGRIOS का लक्ष्य केवल सलाह दिखाना नहीं—सलाह का कारण, आधार, भरोसे का स्तर और किसान का नियंत्रण भी स्पष्ट करना है।</p><p class="sectionIntro" lang="en">AGRIOS aims to do more than display advice: explain its basis, confidence, limitations and keep the farmer in control.</p></div>
-<div class="flow">
-<div class="flowstep"><b>01 · <span lang="hi">जानें</span><span lang="en">Observe</span></b><span lang="hi">खेत, फोटो, मौसम, मिट्टी, पानी और किसान की जानकारी</span><span lang="en">Field, photo, weather, soil, water and farmer input</span></div>
-<div class="flowstep"><b>02 · <span lang="hi">समझें</span><span lang="en">Understand</span></b><span lang="hi">फसल अवस्था, जोखिम और संभावित कारण</span><span lang="en">Crop stage, risks and possible causes</span></div>
-<div class="flowstep"><b>03 · <span lang="hi">तुलना करें</span><span lang="en">Compare</span></b><span lang="hi">विकल्प, खर्च, लाभ की संभावना और नुकसान</span><span lang="en">Options, cost, potential upside and downside</span></div>
-<div class="flowstep"><b>04 · <span lang="hi">फैसला</span><span lang="en">Decide</span></b><span lang="hi">किसान समझे, चुने और अनुमति दे</span><span lang="en">Farmer understands, chooses and authorizes</span></div>
-<div class="flowstep"><b>05 · <span lang="hi">सीखें</span><span lang="en">Learn</span></b><span lang="hi">काम और परिणाम दर्ज कर सत्यापित सीख</span><span lang="en">Record actions and outcomes; learn only after verification</span></div>
+</article>
+<article class="agrios-detail">
+<span class="detail-number">05</span>
+<div>
+<h3 class="lang-hi">खर्च को सिर्फ कुल रकम नहीं, काम के अनुसार देखना</h3><h3 class="lang-en" hidden="">Understand costs by activity, not only as a total</h3>
+<p class="lang-hi">बीज, खाद, दवा, डीजल, मजदूरी, मशीन किराया, सिंचाई और परिवहन—इन सबका खर्च अलग-अलग समय पर आता है। AGRIOS का एक लक्ष्य किसान को खेत और फसल के हिसाब से खर्च दर्ज करने, अनुमान और वास्तविक खर्च में अंतर देखने, और अगली योजना के लिए रिकॉर्ड उपयोग करने में मदद करना है। यह लेखा-सहायता होगी, किसी निश्चित लाभ का वादा नहीं।</p>
+<p class="lang-en" hidden="">Seed, fertiliser, crop protection, fuel, labour, machinery rental, irrigation and transport costs arise at different times. AGRIOS aims to help farmers record expenses by field and crop, compare estimates with actual costs and use those records for future planning. This is intended as financial visibility—not a promise of profit.</p>
 </div>
-<div class="notice" lang="hi">यह AGRIOS की डिज़ाइन दिशा है। सभी सुविधाएँ अभी उपलब्ध होने का दावा नहीं है; इन्हें चरणबद्ध शोध, निर्माण और खेत में परीक्षण की आवश्यकता है।</div><div class="notice" lang="en">This describes AGRIOS's design direction, not a claim that every feature is currently available. Each capability needs staged development and field validation.</div>
-</div></section>
-
-<section class="section white"><div class="container">
-<div class="sectionHead"><div class="kicker"><span lang="hi">04 / आज और AGRIOS के साथ</span><span lang="en">04 / Farming today and with AGRIOS</span></div>
-<h2><span lang="hi">किसान का अनुभव बना रहे—जानकारी और तालमेल बेहतर हो</span><span lang="en">Keep farmer experience. Improve information and coordination.</span></h2>
-<p class="sectionIntro" lang="hi">यह तुलना संभावित भविष्य की कार्यप्रणाली है, न कि हर किसान की वर्तमान स्थिति या AGRIOS की आज की उपलब्ध क्षमता।</p><p class="sectionIntro" lang="en">This is a possible future workflow—not a description of every farmer today or a claim about current AGRIOS capabilities.</p></div>
-<div class="compare">
-<div class="compareHead"><div><span lang="hi">सामान्य / बिखरी कार्यप्रणाली</span><span lang="en">Common / disconnected workflow</span></div><div><span lang="hi">AGRIOS-सहायित संभावित कार्यप्रणाली</span><span lang="en">Potential AGRIOS-supported workflow</span></div></div>
-<div class="compareRow"><div><strong><span lang="hi">मौसम की जानकारी अलग-अलग</span><span lang="en">Weather checked separately</span></strong><span lang="hi">किसान कई स्रोतों से जानकारी जोड़ता है।</span><span lang="en">Farmer combines information from multiple sources.</span></div><div><strong><span lang="hi">खेत के काम से जुड़ी मौसम जानकारी</span><span lang="en">Weather connected to field tasks</span></strong><span lang="hi">पूर्वानुमान को काम के समय और जोखिम के साथ देखना।</span><span lang="en">View forecast alongside task timing and risk.</span></div></div>
-<div class="compareRow"><div><strong><span lang="hi">खर्च याद या अलग नोटबुक में</span><span lang="en">Costs remembered or in separate notes</span></strong><span lang="hi">मौसम के अंत में कुल खर्च समझना कठिन।</span><span lang="en">Hard to understand total cost at season end.</span></div><div><strong><span lang="hi">खेत और फसल के अनुसार खर्च रिकॉर्ड</span><span lang="en">Field- and crop-level cost records</span></strong><span lang="hi">इनपुट और काम के खर्च का व्यवस्थित हिसाब।</span><span lang="en">Organized record of input and operation costs.</span></div></div>
-<div class="compareRow"><div><strong><span lang="hi">लक्षण देखकर तुरंत अनुमान</span><span lang="en">Quick diagnosis from symptoms</span></strong><span lang="hi">कभी-कभी कारण की पुष्टि अधूरी रह सकती है।</span><span lang="en">Cause may remain unconfirmed.</span></div><div><strong><span lang="hi">सबूत और अनिश्चितता सहित जाँच</span><span lang="en">Evidence-based investigation with uncertainty</span></strong><span lang="hi">फोटो व संदर्भ के साथ संभावित कारण; जरूरत पर विशेषज्ञ।</span><span lang="en">Possible causes with image/context; expert review when needed.</span></div></div>
-<div class="compareRow"><div><strong><span lang="hi">हर मौसम में अनुभव दोबारा याद करना</span><span lang="en">Reconstructing experience each season</span></strong><span lang="hi">पिछले फैसले और परिणाम छूट सकते हैं।</span><span lang="en">Past decisions and outcomes may be missed.</span></div><div><strong><span lang="hi">खेत का इतिहास और सीख</span><span lang="en">Field history and learning</span></strong><span lang="hi">रिकॉर्ड से तुलना; सीख को प्रमाणित करने का प्रयास।</span><span lang="en">Compare records and attempt to validate lessons.</span></div></div>
+</article>
+<article class="agrios-detail">
+<span class="detail-number">06</span>
+<div>
+<h3 class="lang-hi">मौसम की जानकारी को खेत के काम से जोड़ना</h3><h3 class="lang-en" hidden="">Connect weather information with farm operations</h3>
+<p class="lang-hi">मौसम का पूर्वानुमान तभी उपयोगी है जब किसान समझ सके कि उसका किसी काम पर क्या असर पड़ सकता है—जैसे सिंचाई, छिड़काव, कटाई या मशीन से खेत में प्रवेश। AGRIOS की सोच सामान्य मौसम जानकारी से आगे जाकर खेत और काम के संदर्भ में संकेत समझने की है। पूर्वानुमान बदल सकता है, इसलिए जानकारी का समय और भरोसे का स्तर स्पष्ट होना चाहिए।</p>
+<p class="lang-en" hidden="">A forecast becomes more useful when a farmer can consider how it may affect an operation such as irrigation, spraying, harvest or machinery access. AGRIOS aims to interpret weather in the context of a field and a task, while making forecast timing and uncertainty visible because conditions can change.</p>
 </div>
-</div></section>
-
-<section class="section"><div class="container">
-<div class="sectionHead"><div class="kicker"><span lang="hi">05 / संभावित फायदे</span><span lang="en">05 / Potential benefits</span></div><h2><span lang="hi">AGRIOS से किसान को क्या मदद मिल सकती है?</span><span lang="en">How could AGRIOS help a farmer?</span></h2></div>
-<div class="benefits">
-<div class="benefit"><div class="num">01</div><h3><span lang="hi">बेहतर निर्णय</span><span lang="en">Better decisions</span></h3><p lang="hi">फसल और खेत के संदर्भ में विकल्प समझना।</p><p lang="en">Understand options in the context of the crop and field.</p></div>
-<div class="benefit"><div class="num">02</div><h3><span lang="hi">अनावश्यक खर्च पहचान</span><span lang="en">Spot avoidable costs</span></h3><p lang="hi">खर्च रिकॉर्ड और विकल्पों की तुलना।</p><p lang="en">Compare recorded costs and alternatives.</p></div>
-<div class="benefit"><div class="num">03</div><h3><span lang="hi">जोखिम की तैयारी</span><span lang="en">Prepare for risk</span></h3><p lang="hi">मौसम, पानी और फसल जोखिम पहले देखना।</p><p lang="en">Review weather, water and crop risks earlier.</p></div>
-<div class="benefit"><div class="num">04</div><h3><span lang="hi">खेत की सीख</span><span lang="en">Learn from the farm</span></h3><p lang="hi">पिछले काम और परिणाम का रिकॉर्ड।</p><p lang="en">Keep records of actions and outcomes.</p></div>
+</article>
+<article class="agrios-detail">
+<span class="detail-number">07</span>
+<div>
+<h3 class="lang-hi">विकल्पों की तुलना—किसान की परिस्थिति के अनुसार</h3><h3 class="lang-en" hidden="">Compare options in the farmer's own circumstances</h3>
+<p class="lang-hi">हर किसान के पास समान बजट, पानी, जमीन, श्रम या जोखिम सहने की क्षमता नहीं होती। इसलिए AGRIOS का उद्देश्य एक ही जवाब सबको देना नहीं है। जहां पर्याप्त जानकारी हो, वहां अलग विकल्पों के संभावित खर्च, जरूरत, समय और जोखिम को साथ समझने में मदद मिल सकती है। अंतिम चुनाव किसान की प्राथमिकताओं और वास्तविक परिस्थिति पर निर्भर रहेगा।</p>
+<p class="lang-en" hidden="">Farmers do not have identical budgets, water, land, labour or risk tolerance. AGRIOS is not intended to give everyone the same answer. Where reliable information is available, it may help compare options by possible cost, resource needs, timing and risk. The final choice remains grounded in the farmer's priorities and actual conditions.</p>
 </div>
-<div class="callout"><strong><span lang="hi">ईमानदार वादा:</span><span lang="en">An honest promise:</span></strong> <span lang="hi">AGRIOS बेहतर जानकारी और फैसलों में मदद करने का प्रयास करेगा। यह मौसम, बाजार, बीमारी या मुनाफ़े की गारंटी नहीं दे सकता।</span><span lang="en">AGRIOS aims to support better information and decisions. It cannot guarantee weather, market prices, disease outcomes or profit.</span></div>
-</div></section>
-
-<section class="section white"><div class="container voiceBox">
-<img src="https://images.unsplash.com/photo-1594708767771-a750d7b8c9b1?auto=format&fit=crop&w=1000&q=85" alt="Farmer using a phone in the field">
-<div><div class="kicker"><span lang="hi">06 / किसान की भाषा और अनुभव</span><span lang="en">06 / Farmer voice and experience</span></div>
-<h3><span lang="hi">किसान बोले—AGRIOS सुने</span><span lang="en">Farmers speak. AGRIOS listens.</span></h3>
-<ul><li lang="hi">हिंदी और अंग्रेज़ी में सरल जानकारी।</li><li lang="en">Simple information in Hindi and English.</li><li lang="hi">भविष्य में आवाज़ से सवाल और खेत की फोटो साझा करने की सुविधा का लक्ष्य।</li><li lang="en">A future goal: ask by voice and share field photos.</li><li lang="hi">कमज़ोर इंटरनेट और कम डिजिटल अनुभव वाले किसान को ध्यान में रखकर डिजाइन।</li><li lang="en">Design with low-connectivity and low digital-literacy needs in mind.</li><li lang="hi">किसान सर्वे के जरिए वास्तविक जरूरतें समझना।</li><li lang="en">Use farmer surveys to understand real needs.</li></ul>
-<a class="btn dark" href="farmer-survey.html"><span lang="hi">अपनी राय दें →</span><span lang="en">Share your feedback →</span></a>
-<p class="small" lang="hi">फोटो/वॉइस आधारित AGRIOS सुविधाएँ विकास का लक्ष्य हैं; इस वेबसाइट पर अभी फोटो या आवाज़ से कृषि सलाह देने का दावा नहीं किया जा रहा।</p><p class="small" lang="en">Photo/voice capabilities are a development goal. This website does not currently claim to provide agronomic advice through photo or voice.</p>
-</div></div></section>
-
-<section class="section" id="future"><div class="container whyGrid">
-<div><div class="kicker"><span lang="hi">07 / खेती को आगे क्यों बढ़ाना ज़रूरी है?</span><span lang="en">07 / Why farming needs to keep improving</span></div>
-<h2><span lang="hi">अगर हम सीखना और सुधारना बंद कर दें तो?</span><span lang="en">What if we stop learning and improving?</span></h2>
-<ul><li lang="hi">बदलते मौसम के साथ पुराने समय और तरीके हमेशा सही नहीं रहेंगे।</li><li lang="en">Old timings and practices may not always fit changing weather.</li><li lang="hi">पानी, मिट्टी और ऊर्जा पर दबाव बढ़ सकता है।</li><li lang="en">Pressure on water, soil and energy may increase.</li><li lang="hi">बढ़ती लागत और कीमतों के उतार-चढ़ाव से किसान की कमाई अस्थिर रह सकती है।</li><li lang="en">Rising costs and price swings can keep farm income uncertain.</li><li lang="hi">फसल के नुकसान और गलत इनपुट फैसलों से बचने के अवसर छूट सकते हैं।</li><li lang="en">Opportunities to avoid losses and poor input decisions may be missed.</li><li lang="hi">किसान का अनुभव अगली पीढ़ी तक व्यवस्थित रूप से न पहुँच पाए।</li><li lang="en">Farm knowledge may not be systematically passed to the next generation.</li></ul>
-<p class="sectionIntro" lang="hi">सुधार का अर्थ परंपरा छोड़ना नहीं। अच्छे स्थानीय ज्ञान को प्रमाण, नए औज़ार और किसान के अनुभव के साथ मजबूत करना है।</p><p class="sectionIntro" lang="en">Improvement does not mean abandoning tradition. It means strengthening local knowledge with evidence, useful tools and farmer experience.</p>
+</article>
+<article class="agrios-detail">
+<span class="detail-number">08</span>
+<div>
+<h3 class="lang-hi">एक मौसम से अगले मौसम तक सीखना</h3><h3 class="lang-en" hidden="">Carry learning from one season to the next</h3>
+<p class="lang-hi">किसान हर मौसम में अनुभव जमा करता है—किस तारीख को बुवाई हुई, कौन-सा काम देर से हुआ, कितना पानी लगा, क्या समस्या आई और परिणाम कैसा रहा। AGRIOS का दीर्घकालिक विचार इन रिकॉर्ड को व्यवस्थित रखना है, ताकि पिछला अनुभव अगली योजना में काम आए। रिकॉर्ड का अर्थ यह नहीं कि हर साल मौसम और परिणाम समान होंगे; यह बेहतर सवाल पूछने का आधार बन सकता है।</p>
+<p class="lang-en" hidden="">Farmers build experience each season: sowing dates, delayed operations, water use, problems and outcomes. AGRIOS's longer-term idea is to organise these records so past experience can inform future planning. Records cannot make every season predictable, but they can help farmers ask better questions next time.</p>
 </div>
-<img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1100&q=85" alt="Sunrise over a farm landscape">
-</div></section>
-
-<section class="section white" id="about"><div class="container">
-<div class="sectionHead"><div class="kicker"><span lang="hi">08 / AGRIOS के बारे में</span><span lang="en">08 / About AGRIOS</span></div>
-<h2><span lang="hi">किसान के लिए बनाया जा रहा कृषि ऑपरेटिंग सिस्टम</span><span lang="en">An Agricultural Operating System being built for farmers</span></h2>
-<p class="sectionIntro" lang="hi">AGRIOS का विचार खेत के कई हिस्सों को एक साथ समझना है—सिर्फ एक फसल या एक ऐप फीचर नहीं।</p><p class="sectionIntro" lang="en">AGRIOS aims to understand the farm as a connected system—not just one crop or one app feature.</p></div>
-<div class="grid2">
-<div class="card"><h3><span lang="hi">AGRIOS की दिशा</span><span lang="en">The AGRIOS direction</span></h3><ul><li lang="hi">हर खेत और फसल के लिए अलग संदर्भ।</li><li lang="en">Context for each field and crop.</li><li lang="hi">मौसम, मिट्टी, पानी, फसल, खर्च और बाजार का जुड़ाव।</li><li lang="en">Connect weather, soil, water, crop, cost and market.</li><li lang="hi">सलाह के साथ कारण और भरोसे का स्तर।</li><li lang="en">Explain recommendations and confidence.</li><li lang="hi">किसान की अनुमति के साथ धीरे-धीरे स्वचालन।</li><li lang="en">Progressive automation with farmer permission.</li></ul></div>
-<div class="card"><h3><span lang="hi">AGRIOS की ज़रूरत क्यों?</span><span lang="en">Why AGRIOS is needed</span></h3><ul><li lang="hi">कृषि निर्णय कई परस्पर जुड़े कारकों पर निर्भर हैं।</li><li lang="en">Farm decisions depend on many connected factors.</li><li lang="hi">किसान को केवल डेटा नहीं, उपयोगी और समझने योग्य निर्णय सहायता चाहिए।</li><li lang="en">Farmers need useful, understandable decision support—not just data.</li><li lang="hi">तकनीक किसान के काम को सरल करे, नियंत्रण न छीने।</li><li lang="en">Technology should simplify work, not take control away.</li></ul></div>
+</article>
 </div>
-<div class="taglist"><span class="tag">Field intelligence</span><span class="tag">Crop & agronomy</span><span class="tag">Soil & water</span><span class="tag">Weather & risk</span><span class="tag">Farm economics</span><span class="tag">Evidence & learning</span><span class="tag">Farmer-controlled autonomy</span></div>
-</div></section>
-
-<section class="section" id="principles"><div class="container">
-<div class="sectionHead"><div class="kicker"><span lang="hi">09 / AGRIOS को क्या कभी नहीं करना चाहिए</span><span lang="en">09 / What AGRIOS must never do</span></div>
-<h2><span lang="hi">किसान का भरोसा हमारी सीमा है</span><span lang="en">Farmer trust is a boundary</span></h2>
-<p class="sectionIntro" lang="hi">किसान की सुरक्षा, स्वतंत्रता और सम्मान किसी भी AI या स्वचालन से अधिक महत्वपूर्ण हैं।</p><p class="sectionIntro" lang="en">Farmer safety, freedom and dignity matter more than any AI or automation.</p></div>
-<div class="grid2">
-<div class="boundary"><ul><li lang="hi">मुनाफ़ा, उपज या बीमारी ठीक होने की गारंटी नहीं देना।</li><li lang="en">Never guarantee profit, yield or disease recovery.</li><li lang="hi">बिना प्रमाण के पक्की बीमारी पहचान या दवा की सलाह नहीं देना।</li><li lang="en">Never claim a certain diagnosis or treatment without evidence.</li><li lang="hi">किसान की अनुमति के बिना पंप, वाल्व, मशीन या खरीद-बिक्री नियंत्रित नहीं करना।</li><li lang="en">Never control pumps, valves, machinery or transactions without authorization.</li><li lang="hi">किसान का डेटा बेचने या छिपे तरीके से साझा करने का उद्देश्य नहीं रखना।</li><li lang="en">Never make selling or secretly sharing farmer data a goal.</li></ul></div>
-<div class="boundary"><ul><li lang="hi">कम भरोसे वाली सलाह को निश्चित तथ्य की तरह नहीं दिखाना।</li><li lang="en">Never present low-confidence advice as certainty.</li><li lang="hi">महँगे इनपुट या किसी ब्रांड को बिना निष्पक्ष तुलना बढ़ावा नहीं देना।</li><li lang="en">Never push costly inputs or brands without fair comparison.</li><li lang="hi">किसान की स्थानीय समझ और विशेषज्ञ की भूमिका को नज़रअंदाज़ नहीं करना।</li><li lang="en">Never dismiss farmer knowledge or qualified experts.</li><li lang="hi">किसान को निर्णय से बाहर नहीं करना—AGRIOS सहायता करे, मालिक किसान रहे।</li><li lang="en">Never exclude the farmer from decisions—AGRIOS assists; the farmer remains in charge.</li></ul></div>
+<div class="agrios-principle">
+<div>
+<span class="eyebrow lang-hi">AGRIOS का मूल सिद्धांत</span><span class="eyebrow lang-en" hidden="">AGRIOS principle</span>
+<h3 class="lang-hi">जानकारी देनी है। कारण समझाना है। सीमा बतानी है। फैसला किसान का रहना है।</h3>
+<h3 class="lang-en" hidden="">Provide information. Explain the reasoning. State the limits. Keep the decision with the farmer.</h3>
 </div>
-</div></section>
-
-<section class="section white"><div class="container cta">
-<div><div class="kicker"><span lang="hi">किसान की राय से शुरुआत</span><span lang="en">Start with the farmer's voice</span></div>
-<h2><span lang="hi">आपकी असली समस्या ही AGRIOS की प्राथमिकता तय करेगी।</span><span lang="en">Your real problem should shape AGRIOS priorities.</span></h2>
-<p class="sectionIntro" lang="hi">सर्वे में बताइए—आपके खेत में सबसे कठिन काम, सबसे बड़ा खर्च और सबसे ज़रूरी मदद क्या है।</p><p class="sectionIntro" lang="en">Tell us your hardest farm task, biggest cost and most-needed support.</p></div>
-<a class="btn dark" href="farmer-survey.html"><span lang="hi">किसान सर्वे खोलें →</span><span lang="en">Open farmer survey →</span></a>
-</div></section>
-</main>
-<footer><div class="container"><div><a class="brand" href="#" style="color:#fff"><span class="logo">🌱</span> AGRIOS</a><p lang="hi">कृषि निर्णयों के लिए किसान-केंद्रित शोध और विकास।</p><p lang="en">Farmer-first research and development for agricultural decisions.</p></div><div><p>Research • Build • Test • Learn</p><p class="small" style="color:#c5d4c5">AGRIOS is under development. Content describes intended direction.</p><a href="farmer-survey.html"><span lang="hi">किसान सर्वे</span><span lang="en">Farmer survey</span></a></div></div></footer>
+<p class="lang-hi">AGRIOS को भरोसेमंद बनाने के लिए केवल उपयोगी सुझाव काफी नहीं होंगे। जानकारी कहां से आई, कितनी पुरानी है, क्या सत्यापित है, क्या अनुमान है और क्या अभी पता नहीं—इन बातों को भी स्पष्ट रखना होगा।</p>
+<p class="lang-en" hidden="">Useful suggestions alone are not enough to make AGRIOS trustworthy. It must also be clear where information came from, how current it is, what has been verified, what is an estimate and what is still unknown.</p>
+</div>
+</div>
+</section><section class="story-section agrios-v12-addition" id="crop-doctor-public">
+<div class="wrap">
+<div class="story-heading">
+<span class="eyebrow lang-hi">AGRIOS Crop Doctor</span><span class="eyebrow lang-en" hidden="">AGRIOS Crop Doctor</span>
+<h2 class="lang-hi">लक्षणों से बेहतर समझ तक</h2><h2 class="lang-en" hidden="">From symptoms to better understanding</h2>
+<p class="lang-hi">पत्तियों पर धब्बे, पीला पड़ना, मुरझाना या बढ़वार रुकना कई कारणों से हो सकता है। तस्वीर उपयोगी संकेत दे सकती है, लेकिन हमेशा पूरी वजह नहीं बताती। AGRIOS Crop Doctor की दिशा लक्षणों को दर्ज करना, फसल और अवस्था का संदर्भ जोड़ना, संभावित कारणों को अलग-अलग देखना और जरूरी अतिरिक्त जानकारी पहचानना है। गंभीर या अस्पष्ट स्थिति में कृषि विशेषज्ञ या प्रयोगशाला की जांच जरूरी हो सकती है।</p><p class="lang-en" hidden="">Leaf spots, yellowing, wilting or slow growth can have several causes. A photograph can provide clues, but it may not reveal the full cause. AGRIOS Crop Doctor aims to record symptoms, add crop and growth-stage context, consider possible causes separately and identify missing information. Serious or unclear cases may need an agricultural expert or laboratory assessment.</p>
+</div>
+<div class="agrios-public-details">
+<h3 class="lang-hi">इसका अर्थ व्यवहार में</h3><h3 class="lang-en" hidden="">What this could mean in practice</h3>
+<ul class="lang-hi"><li>फसल और पौधे के हिस्से का संदर्भ</li><li>दिखाई देने वाले लक्षणों का रिकॉर्ड</li><li>एक से अधिक संभावित कारण</li><li>अधूरी जानकारी और अनिश्चितता की पहचान</li><li>जरूरत पर विशेषज्ञ सत्यापन</li></ul>
+<ul class="lang-en" hidden=""><li>Crop and plant-part context</li><li>A record of visible symptoms</li><li>More than one possible explanation</li><li>Missing information and uncertainty</li><li>Expert verification when needed</li></ul>
+</div>
+</div>
+</section><section class="story-section agrios-v12-addition" id="farmer-control">
+<div class="wrap">
+<div class="story-heading">
+<span class="eyebrow lang-hi">AGRIOS: किसान नियंत्रण और जिम्मेदार ऑटोमेशन</span><span class="eyebrow lang-en" hidden="">AGRIOS: किसान नियंत्रण और जिम्मेदार ऑटोमेशन</span>
+<h2 class="lang-hi">तकनीक मदद करे—फैसले का अधिकार किसान के पास रहे</h2><h2 class="lang-en" hidden="">Technology should assist—decision authority stays with the farmer</h2>
+<p class="lang-hi">AGRIOS की दीर्घकालिक दिशा जानकारी, मार्गदर्शन, योजना और भविष्य में कुछ उपयुक्त कार्यों के सुरक्षित ऑटोमेशन तक जा सकती है। लेकिन खेत में कार्रवाई से पहले स्पष्ट अनुमति, सही संदर्भ, सुरक्षा जांच और किसान की समीक्षा जरूरी होनी चाहिए। स्वचालन का अर्थ किसान को नियंत्रण से बाहर करना नहीं है।</p><p class="lang-en" hidden="">AGRIOS's long-term direction may progress from information and guidance to planning and, eventually, safeguarded automation of suitable tasks. Before a farm action, clear permission, correct context, safety checks and farmer review are essential. Automation should not mean taking control away from the farmer.</p>
+</div>
+<div class="agrios-public-details">
+<h3 class="lang-hi">इसका अर्थ व्यवहार में</h3><h3 class="lang-en" hidden="">What this could mean in practice</h3>
+<ul class="lang-hi"><li>जानकारी और रिकॉर्ड</li><li>विकल्पों का कारण सहित मार्गदर्शन</li><li>काम और संसाधनों की योजना</li><li>किसान की समीक्षा और अनुमति से सहायता</li><li>भविष्य में सीमित, सुरक्षित ऑटोमेशन</li></ul>
+<ul class="lang-en" hidden=""><li>Information and records</li><li>Guidance with reasoning</li><li>Planning work and resources</li><li>Assistance reviewed and approved by the farmer</li><li>Limited, safeguarded automation in the future</li></ul>
+</div>
+</div>
+</section><section class="story-section agrios-v12-addition" id="farmers-diverse">
+<div class="wrap">
+<div class="story-heading">
+<span class="eyebrow lang-hi">AGRIOS और अलग-अलग किसान</span><span class="eyebrow lang-en" hidden="">AGRIOS और अलग-अलग किसान</span>
+<h2 class="lang-hi">हर किसान की परिस्थिति अलग है</h2><h2 class="lang-en" hidden="">Every farmer's circumstances are different</h2>
+<p class="lang-hi">हर किसान के पास एक जैसी जमीन, बजट, पानी, मशीन, श्रम या बाजार तक पहुंच नहीं होती। किसी के लिए सिंचाई सबसे बड़ी चिंता है, किसी के लिए मजदूरी, लागत, मिट्टी या फसल की समस्या। AGRIOS का उद्देश्य एक ही सलाह सब पर लागू करना नहीं, बल्कि किसान की वास्तविक परिस्थिति और प्राथमिकताओं को समझने वाली सहायता विकसित करना है।</p><p class="lang-en" hidden="">Farmers do not have identical land, budgets, water, machinery, labour or market access. Irrigation may be one farmer's biggest concern; labour, costs, soil or crop problems may matter more to another. AGRIOS aims not to apply one answer to everyone, but to develop assistance that considers each farmer's circumstances and priorities.</p>
+</div>
+<div class="agrios-public-details">
+<h3 class="lang-hi">इसका अर्थ व्यवहार में</h3><h3 class="lang-en" hidden="">What this could mean in practice</h3>
+<ul class="lang-hi"><li>छोटे और सीमित संसाधनों वाले किसान</li><li>कई खेत संभालने वाले किसान</li><li>पानी या श्रम की कमी वाले किसान</li><li>डिजिटल साधन अपनाने वाले युवा किसान</li><li>किसान समूह और साझा संसाधन</li></ul>
+<ul class="lang-en" hidden=""><li>Small farmers and farmers with limited resources</li><li>Farmers managing several fields</li><li>Farmers facing water or labour constraints</li><li>Young farmers using digital tools</li><li>Farmer groups and shared resources</li></ul>
+</div>
+</div>
+</section><section class="story-section agrios-v12-addition" id="trust-and-validation">
+<div class="wrap">
+<div class="story-heading">
+<span class="eyebrow lang-hi">भरोसा, सत्यापन और जिम्मेदारी</span><span class="eyebrow lang-en" hidden="">भरोसा, सत्यापन और जिम्मेदारी</span>
+<h2 class="lang-hi">कृषि में भरोसा दावों से नहीं—काम और जांच से बनता है</h2><h2 class="lang-en" hidden="">In agriculture, trust comes from evidence—not promises</h2>
+<p class="lang-hi">खेती के फैसले वास्तविक जमीन, समय और संसाधनों पर असर डालते हैं। इसलिए AGRIOS को सत्यापित जानकारी और अनुमान में अंतर बताना, जानकारी की तारीख और स्रोत जहां संभव हो दिखाना, अनिश्चितता छिपाना नहीं, विशेषज्ञ समीक्षा लेना और किसान की प्रतिक्रिया से सुधार करना चाहिए। हम उपज, कमाई या किसी निदान की गारंटी का दावा नहीं करते।</p><p class="lang-en" hidden="">Farm decisions affect real land, timing and resources. AGRIOS should distinguish verified information from estimates, show dates and sources where possible, avoid hiding uncertainty, seek expert review and improve through farmer feedback. We do not claim to guarantee yield, income or a diagnosis.</p>
+</div>
+<div class="agrios-public-details">
+<h3 class="lang-hi">इसका अर्थ व्यवहार में</h3><h3 class="lang-en" hidden="">What this could mean in practice</h3>
+<ul class="lang-hi"><li>सत्यापित तथ्य और सुझाव अलग</li><li>स्रोत और समय स्पष्ट जहां संभव हो</li><li>अनिश्चितता और सीमाएं बताना</li><li>विशेषज्ञ समीक्षा और क्षेत्रीय परीक्षण</li><li>गलतियों को सुधारने की जिम्मेदारी</li></ul>
+<ul class="lang-en" hidden=""><li>Separate verified facts from suggestions</li><li>Show source and timing where possible</li><li>State uncertainty and limitations</li><li>Expert review and field testing</li><li>Responsibility for correcting mistakes</li></ul>
+</div>
+</div>
+</section><section class="story-section agrios-v12-addition" id="agrios-vision">
+<div class="wrap">
+<div class="story-heading">
+<span class="eyebrow lang-hi">AGRIOS Vision</span><span class="eyebrow lang-en" hidden="">AGRIOS Vision</span>
+<h2 class="lang-hi">एक connected Farm Operating System की दीर्घकालिक कल्पना</h2><h2 class="lang-en" hidden="">A long-term vision for a connected Farm Operating System</h2>
+<p class="lang-hi">AGRIOS की दीर्घकालिक कल्पना है कि खेत, फसल, मौसम, मिट्टी, पानी, खेती के काम, खर्च और किसान के अनुभव की जानकारी अलग-अलग बिखरी न रहे। किसान पूरी खेती को एक जुड़े हुए नजरिए से देख सके और जरूरत पड़ने पर किसी खेत या काम की बारीकी में जा सके। यह vision है—पूर्ण तैयार उत्पाद का दावा नहीं।</p><p class="lang-en" hidden="">AGRIOS's long-term vision is to connect information about fields, crops, weather, soil, water, farm operations, expenses and farmer experience. A farmer could view the farm as a connected whole and still explore the detail of a particular field or task. This is a vision, not a claim that the complete product is ready.</p>
+</div>
+<div class="agrios-public-details">
+<h3 class="lang-hi">इसका अर्थ व्यवहार में</h3><h3 class="lang-en" hidden="">What this could mean in practice</h3>
+<ul class="lang-hi"><li>हर खेत का अपना रिकॉर्ड</li><li>फसल के पूरे मौसम की जानकारी</li><li>मिट्टी, पानी और मौसम का संदर्भ</li><li>काम और खर्च का व्यवस्थित हिसाब</li><li>विकल्पों की तुलना और अनुभव से सीख</li><li>किसान के नियंत्रण में सहायता</li></ul>
+<ul class="lang-en" hidden=""><li>A distinct record for each field</li><li>Information across the crop season</li><li>Context for soil, water and weather</li><li>Organised operation and cost records</li><li>Compare options and learn from experience</li><li>Assistance under farmer control</li></ul>
+</div>
+</div>
+</section><section class="story-section agrios-v12-addition" id="farm-intelligence">
+<div class="wrap">
+<div class="story-heading">
+<span class="eyebrow lang-hi">Farm Intelligence</span><span class="eyebrow lang-en" hidden="">Farm Intelligence</span>
+<h2 class="lang-hi">खेत के रिकॉर्ड, फसल चक्र, मिट्टी, पानी और मौसम—एक साथ</h2><h2 class="lang-en" hidden="">Field records, crop cycles, soil, water and weather—together</h2>
+<p class="lang-hi">Farm Intelligence का विचार खेत और फसल के संदर्भ में जानकारी को व्यवस्थित करना है। बुवाई की तारीख, फसल की अवस्था, खेत की observations, उपलब्ध मिट्टी-पानी की जांच, सिंचाई, मौसम, काम और खर्च—इनका जुड़ा रिकॉर्ड अगले फैसले के लिए उपयोगी संदर्भ बन सकता है। डेटा तभी मददगार है जब उसका स्रोत, समय और गुणवत्ता समझ में आए।</p><p class="lang-en" hidden="">Farm Intelligence means organising information in the context of a field and crop. Sowing dates, crop stage, field observations, available soil and water tests, irrigation, weather, operations and expenses can form a useful record for future decisions. Data is useful only when its source, timing and quality are understood.</p>
+</div>
+<div class="agrios-public-details">
+<h3 class="lang-hi">इसका अर्थ व्यवहार में</h3><h3 class="lang-en" hidden="">What this could mean in practice</h3>
+<ul class="lang-hi"><li>खेत और फसल की पहचान</li><li>बुवाई और फसल अवस्था</li><li>मिट्टी और पानी की उपलब्ध रिपोर्ट</li><li>मौसम और सिंचाई रिकॉर्ड</li><li>काम, इनपुट और खर्च</li><li>कटाई के बाद परिणाम और सीख</li></ul>
+<ul class="lang-en" hidden=""><li>Field and crop identity</li><li>Sowing and crop stage</li><li>Available soil and water reports</li><li>Weather and irrigation records</li><li>Operations, inputs and costs</li><li>Post-harvest outcomes and learning</li></ul>
+</div>
+</div>
+</section><section class="story-section agrios-v12-addition" id="farmer-economics">
+<div class="wrap">
+<div class="story-heading">
+<span class="eyebrow lang-hi">Farmer Economics</span><span class="eyebrow lang-en" hidden="">Farmer Economics</span>
+<h2 class="lang-hi">खेती की लागत और संसाधनों की बेहतर समझ</h2><h2 class="lang-en" hidden="">A clearer view of farm costs and resources</h2>
+<p class="lang-hi">खेती का खर्च जमीन तैयार करने से लेकर कटाई और परिवहन तक कई हिस्सों में आता है। AGRIOS Farmer Economics की दिशा खेत और फसल के अनुसार बीज, खाद, दवा, मजदूरी, मशीन, ईंधन, सिंचाई और अन्य खर्च दर्ज करने तथा अनुमान और वास्तविक खर्च की तुलना करने में मदद करना है। रिकॉर्ड बजट और योजना में सहायक हो सकते हैं, लेकिन मुनाफे की गारंटी नहीं हैं।</p><p class="lang-en" hidden="">Farm costs arise across land preparation, crop operations, harvest and transport. AGRIOS Farmer Economics aims to help record seed, fertiliser, crop protection, labour, machinery, fuel, irrigation and other expenses by field and crop, and compare estimates with actual costs. Records can support budgeting and planning, but they do not guarantee profit.</p>
+</div>
+<div class="agrios-public-details">
+<h3 class="lang-hi">इसका अर्थ व्यवहार में</h3><h3 class="lang-en" hidden="">What this could mean in practice</h3>
+<ul class="lang-hi"><li>काम के अनुसार खर्च</li><li>मशीन, मजदूरी और ईंधन</li><li>इनपुट की मात्रा और लागत</li><li>सिंचाई और ऊर्जा खर्च</li><li>अनुमान बनाम वास्तविक खर्च</li><li>अगले मौसम का बजट</li></ul>
+<ul class="lang-en" hidden=""><li>Costs by operation</li><li>Machinery, labour and fuel</li><li>Input quantities and costs</li><li>Irrigation and energy expenses</li><li>Estimated versus actual costs</li><li>Next-season budgeting</li></ul>
+</div>
+</div>
+</section><section class="story-section agrios-v12-addition" id="farmer-feedback">
+<div class="wrap">
+<div class="story-heading">
+<span class="eyebrow lang-hi">Farmer Feedback</span><span class="eyebrow lang-en" hidden="">Farmer Feedback</span>
+<h2 class="lang-hi">AGRIOS को किसान की असली जरूरतों से सीखना चाहिए</h2><h2 class="lang-en" hidden="">AGRIOS should learn from farmers' real needs</h2>
+<p class="lang-hi">किसान की रोजमर्रा की चुनौतियां बताती हैं कि किस जानकारी की जरूरत है और कौन-सी तकनीक वास्तव में काम आती है। हम किसानों से कठिन काम, पानी-मिट्टी की समस्या, फसल संबंधी सवाल, लागत और श्रम की चुनौती तथा उपयोगी सुविधाओं के बारे में सुनना चाहते हैं। प्रतिक्रिया विकास और प्राथमिकताएं तय करने में मदद कर सकती है; यह किसी सेवा या परिणाम की गारंटी नहीं है।</p><p class="lang-en" hidden="">Farmers' everyday challenges reveal what information is needed and which technology is genuinely useful. We want to hear about difficult operations, water and soil problems, crop questions, cost and labour challenges, and useful features. Feedback can guide development and priorities; it does not guarantee a service or outcome.</p>
+</div>
+<div class="agrios-public-details">
+<h3 class="lang-hi">इसका अर्थ व्यवहार में</h3><h3 class="lang-en" hidden="">What this could mean in practice</h3>
+<ul class="lang-hi"><li>आपकी खेती का सबसे कठिन काम</li><li>मौसम, पानी या मिट्टी की चुनौती</li><li>फसल की समस्या पहचानने में कठिनाई</li><li>लागत, श्रम या मशीन की परेशानी</li><li>किस जानकारी से फैसला बेहतर होगा</li><li>AGRIOS में आप क्या देखना चाहेंगे</li></ul>
+<ul class="lang-en" hidden=""><li>The hardest task on your farm</li><li>Weather, water or soil challenges</li><li>Difficulty identifying crop problems</li><li>Cost, labour or machinery issues</li><li>Information that could improve a decision</li><li>What you would like AGRIOS to support</li></ul>
+</div>
+</div>
+</section><section class="story-section agrios-v12-addition" id="future-farmer-automation">
+<div class="wrap">
+<div class="story-heading">
+<span class="eyebrow lang-hi">भविष्य की दिशा</span><span class="eyebrow lang-en" hidden="">Future direction</span>
+<h2 class="lang-hi">भविष्य का किसान-नियंत्रित ऑटोमेशन</h2><h2 class="lang-en" hidden="">The future of farmer-controlled automation</h2>
+<p class="lang-hi">भविष्य में कुछ दोहराए जाने वाले या समय-संवेदनशील काम तकनीक की सहायता से अधिक व्यवस्थित हो सकते हैं। AGRIOS की सोच है कि ऐसी क्षमता धीरे-धीरे, वास्तविक परीक्षण और सुरक्षा मानकों के साथ विकसित हो। किसान को कार्रवाई देखने, समझने, अनुमति देने, रोकने और जरूरत पड़ने पर मैनुअल नियंत्रण रखने का अधिकार होना चाहिए।</p>
+<p class="lang-en" hidden="">In the future, some repetitive or time-sensitive tasks may be supported more systematically by technology. AGRIOS's approach is to develop such capability gradually, with real-world testing and safety standards. Farmers should be able to review, understand, approve, stop and, when needed, retain manual control of an action.</p>
+</div>
+<p class="lang-hi agrios-note">ऑटोमेशन एक भविष्य की दिशा है। किसी उपकरण या स्वचालित कार्रवाई की उपलब्धता का दावा तभी किया जाएगा जब वह वास्तव में विकसित, जांची और सुरक्षित रूप से उपलब्ध हो।</p>
+<p class="lang-en agrios-note" hidden="">Automation is a future direction. A device or automated action will be described as available only when it has actually been developed, tested and made safely available.</p>
+</div>
+</section><section class="story-section" id="farm-reality">
+<div class="wrap">
+<div class="story-heading">
+<span class="eyebrow lang-hi">किसान की रोज़मर्रा की जिंदगी</span><span class="eyebrow lang-en" hidden="">A farmer's everyday reality</span>
+<h2 class="lang-hi">खेती खेत में शुरू होती है—और फैसलों की लंबी कतार में चलती रहती है।</h2><h2 class="lang-en" hidden="">Farming begins in the field—and continues through a long chain of decisions.</h2>
+<p class="lang-hi">किसान सुबह खेत की हालत देखता है, मौसम का अंदाजा लगाता है, मजदूर और मशीन का इंतजाम करता है, खर्च जोड़ता है और बाजार की खबर पर नजर रखता है। एक काम देर से हो जाए तो अगला काम भी प्रभावित हो सकता है। मेहनत हर दिन होती है, लेकिन परिणाम पर मौसम, पानी, मिट्टी और बाजार जैसे कई असर होते हैं।</p>
+<p class="lang-en" hidden="">A farmer checks the field, watches the weather, arranges labour and machinery, tracks expenses and follows market signals. A delay in one task can affect the next. Effort is constant, while outcomes also depend on weather, water, soil and markets.</p>
+</div>
+<div class="story-split">
+<div class="story-photo"><img alt="किसान फसल को ध्यान से देखता हुआ" src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/><span class="photo-tag lang-hi">हर खेत अलग, हर अनुभव जरूरी</span><span class="photo-tag lang-en" hidden="">Every field is different</span></div>
+<div class="story-copy">
+<h3 class="lang-hi">किसान सिर्फ फसल नहीं उगाता। वह जोखिम, समय और उम्मीद—तीनों संभालता है।</h3><h3 class="lang-en" hidden="">A farmer grows more than a crop: they manage risk, time and hope.</h3>
+<p class="lang-hi">बुवाई से पहले चुनाव, बढ़ती फसल में निगरानी, कटाई के समय तैयारी और बिक्री के बाद अगली फसल की योजना—हर चरण में अलग जानकारी चाहिए। छोटे फैसले भी परिवार की आय, कर्ज, अगले मौसम और खेत की सेहत से जुड़े हो सकते हैं।</p><p class="lang-en" hidden="">Before sowing, choices matter. During growth, observation matters. At harvest, preparation matters; after sale, the next season begins. Even small decisions can affect household income, debt, the next crop and the field's condition.</p>
+<ul><li class="lang-hi">कई स्रोतों से जानकारी जुटाने में समय लगता है।</li><li class="lang-hi">एक जैसी सलाह हर खेत पर सही नहीं बैठती।</li><li class="lang-hi">खर्च पहले होता है; कमाई बाद में और अनिश्चित होती है।</li><li class="lang-hi">किसान के अनुभव को किसी भी नई तकनीक से कम नहीं समझना चाहिए।</li>
+<li class="lang-en" hidden="">Finding information from many sources takes time.</li><li class="lang-en" hidden="">One recommendation does not fit every field.</li><li class="lang-en" hidden="">Costs come first; income comes later and is uncertain.</li><li class="lang-en" hidden="">Farmer experience must never be treated as less valuable than technology.</li></ul>
+</div>
+</div>
+</div>
+<div class="story-copy detailed-explanation"><p class="lang-hi">किसान की दिनचर्या को बाहर से देखने पर खेत, फसल और ट्रैक्टर दिखाई देते हैं; लेकिन असली दिन कई छोटे-बड़े फैसलों से बना होता है। सुबह खेत में नमी और पौधों की हालत देखना, मौसम का अनुमान समझना, परिवार या मजदूरों के साथ काम तय करना, मशीन का समय मिलाना, सामान खरीदना और खर्च लिखना—ये सब खेती का हिस्सा हैं। कभी एक काम के लिए सही समय कुछ घंटों का ही होता है। बारिश या मशीन की देरी से पूरा कार्यक्रम बदल सकता है। किसान को केवल मेहनत नहीं, अनिश्चितता भी संभालनी पड़ती है। अलग खेतों में मिट्टी, पानी, रास्ता, संसाधन और फसल का इतिहास अलग होता है; इसलिए पड़ोसी खेत का अनुभव उपयोगी होने के बावजूद हूबहू लागू नहीं हो सकता। किसान का स्थानीय ज्ञान, वर्षों का अनुभव और रोज की निगरानी खेती की सबसे महत्वपूर्ण पूंजी में से हैं।</p><p class="lang-en" hidden="True">From the outside, farming may look like fields, crops and machinery. The working day is actually made of many connected decisions: checking moisture and crop condition, interpreting weather, coordinating family or hired labour, booking machinery, buying supplies and recording expenses. Some operations have only a short suitable window. Rain or a delayed machine can change the whole schedule. Farmers manage uncertainty as well as physical work. Soil, water, access, resources and field history differ—even between nearby plots—so another farm's experience may be helpful without being directly transferable. Local knowledge, years of experience and daily observation are among a farmer's most valuable assets.</p></div></section><section class="story-section alt" id="farmer-problems">
+<div class="wrap">
+<div class="story-heading"><span class="eyebrow lang-hi">समस्याएं—जैसी किसान महसूस करता है</span><span class="eyebrow lang-en" hidden="">Challenges farmers actually face</span>
+<h2 class="lang-hi">समस्या सिर्फ खेत में नहीं होती। फैसला लेने के आसपास भी होती है।</h2><h2 class="lang-en" hidden="">The challenge is not only in the field—it is also around the decision.</h2>
+<p class="lang-hi">नीचे कुछ आम स्थितियां हैं। हर किसान, गांव और मौसम का अनुभव अलग हो सकता है; यह सूची सभी समस्याओं का दावा नहीं करती।</p><p class="lang-en" hidden="">These are common situations, not a claim that every farmer or region faces the same conditions.</p></div>
+<div class="story-cards">
+<article class="story-card"><img alt="खेत और बदलता मौसम" src="https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/><div class="story-card-body"><span class="mini-label">01 · Weather</span><h3 class="lang-hi">मौसम का बदलता मिजाज</h3><h3 class="lang-en" hidden="">Uncertain weather</h3><p class="lang-hi">बारिश कब होगी, गर्मी कितनी बढ़ेगी या तेज हवा कब आएगी—इन बदलावों से बुवाई, सिंचाई, छिड़काव और कटाई की योजना बदल सकती है। सामान्य मौसम जानकारी और खेत के पास की वास्तविक स्थिति में अंतर हो सकता है।</p><p class="lang-en" hidden="">Rain, heat and wind can change sowing, irrigation, spraying and harvest plans. General forecasts may differ from conditions at a particular field.</p></div></article>
+<article class="story-card"><img alt="मिट्टी और फसल का निरीक्षण" src="https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/><div class="story-card-body"><span class="mini-label">02 · Soil &amp; water</span><h3 class="lang-hi">मिट्टी, पानी और खेत की विविधता</h3><h3 class="lang-en" hidden="">Soil, water and field differences</h3><p class="lang-hi">एक ही गांव में खेतों की मिट्टी, पानी की गुणवत्ता, जल निकासी और उपलब्ध संसाधन अलग हो सकते हैं। बिना खेत का संदर्भ समझे दी गई सलाह अधूरी पड़ सकती है।</p><p class="lang-en" hidden="">Fields in the same village can differ in soil, water quality, drainage and resources. Advice without local context may be incomplete.</p></div></article>
+<article class="story-card"><img alt="फसल में काम करते किसान" src="https://images.unsplash.com/photo-1530836369250-ef72a3f5c1c7?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/><div class="story-card-body"><span class="mini-label">03 · Crop care</span><h3 class="lang-hi">फसल की समस्या पहचानना</h3><h3 class="lang-en" hidden="">Understanding crop concerns</h3><p class="lang-hi">पत्तियों का रंग बदलना, कीट, धब्बे या कमजोर बढ़वार कई कारणों से हो सकते हैं। गलत पहचान से समय, पैसा और फसल का नुकसान बढ़ सकता है; इसलिए प्रमाण और विशेषज्ञ जांच जरूरी हैं।</p><p class="lang-en" hidden="">Leaf changes, pests, spots or weak growth can have different causes. Misidentification can increase losses, so evidence and expert review matter.</p></div></article>
+<article class="story-card"><img alt="खेती के काम और मजदूरी" src="https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/><div class="story-card-body"><span class="mini-label">04 · Work &amp; timing</span><h3 class="lang-hi">मजदूर, मशीन और सही समय</h3><h3 class="lang-en" hidden="">Labour, machinery and timing</h3><p class="lang-hi">मजदूर या मशीन उपलब्ध न हो तो जरूरी काम आगे खिसक सकता है। कई काम मौसम की छोटी खिड़की में करने पड़ते हैं, इसलिए पहले से तैयारी उपयोगी होती है।</p><p class="lang-en" hidden="">Unavailable labour or machinery can delay essential work. Some operations have a narrow weather window, making preparation valuable.</p></div></article>
+<article class="story-card"><img alt="खेती की लागत और संसाधन" onerror="this.style.display='none'" src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/><div class="story-card-body"><span class="mini-label">05 · Cost</span><h3 class="lang-hi">खर्च का हिसाब और बढ़ता दबाव</h3><h3 class="lang-en" hidden="">Costs and financial pressure</h3><p class="lang-hi">बीज, खाद, दवा, डीजल, सिंचाई, किराया और मजदूरी का खर्च अलग-अलग समय पर आता है। कुल लागत का साफ रिकॉर्ड न हो तो यह समझना कठिन हो सकता है कि किस काम में कितना खर्च हुआ।</p><p class="lang-en" hidden="">Seed, fertiliser, crop care, fuel, irrigation, rent and labour costs arrive at different times. Without clear records, total spending can be hard to understand.</p></div></article>
+<article class="story-card"><img alt="कटाई के बाद खेत" src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/><div class="story-card-body"><span class="mini-label">06 · Market</span><h3 class="lang-hi">बिक्री, भाव और अगली तैयारी</h3><h3 class="lang-en" hidden="">Sale, price and next-season planning</h3><p class="lang-hi">बाजार भाव, गुणवत्ता, परिवहन और बिक्री का समय आय को प्रभावित कर सकते हैं। कटाई के बाद खेत तैयार करने और अगली फसल के खर्च की योजना भी साथ चलती है।</p><p class="lang-en" hidden="">Prices, quality, transport and timing can affect income. Post-harvest field preparation and next-crop costs begin soon after.</p></div></article>
+</div>
+</div>
+<div class="story-copy detailed-explanation"><p class="lang-hi">इन चुनौतियों का असर केवल फसल पर नहीं, किसान के समय, परिवार की योजना और आर्थिक दबाव पर भी पड़ता है। मौसम की सूचना समय पर न मिले तो काम टालना या जल्दी करना पड़ सकता है। पानी की मात्रा या गुणवत्ता बदलने पर सिंचाई और फसल चयन पर फिर विचार करना पड़ता है। फसल में लक्षण दिखने पर किसान को कई संभावित कारणों में फर्क करना होता है—और जल्दबाजी में गलत दवा या गलत मात्रा चुनने का जोखिम रहता है। खर्च कई महीनों में अलग-अलग आता है, जबकि आमदनी अक्सर फसल बेचने के बाद मिलती है। बिक्री के समय भाव, गुणवत्ता, मंडी तक पहुंच और भुगतान की स्थिति भी मायने रखती है। हर क्षेत्र में हर समस्या समान नहीं होती; इसीलिए स्थानीय किसान की बात सुने बिना समाधान तय करना ठीक नहीं।</p><p class="lang-en" hidden="True">These challenges affect more than the crop: they influence time, household planning and financial pressure. A delayed forecast may force a farmer to postpone or rush an operation. Changes in water quantity or quality can reopen irrigation and crop choices. When symptoms appear, several causes may look similar; choosing a treatment too quickly can create further risk. Expenses arrive across the season, while income often comes after sale. Price, quality, transport, market access and payment timing all matter. Not every region faces the same conditions, so a solution should not be designed without listening to local farmers.</p></div></section><section class="story-section" id="problem-support">
+<div class="wrap">
+<div class="story-heading"><span class="eyebrow lang-hi">समस्या से उपयोगी सहारे तक</span><span class="eyebrow lang-en" hidden="">From challenge to practical support</span><h2 class="lang-hi">तकनीक का काम किसान की जगह लेना नहीं—बिखरी जानकारी को समझने लायक बनाना है।</h2><h2 class="lang-en" hidden="">Technology should not replace farmers; it should make scattered information easier to understand.</h2><p class="lang-hi">AGRIOS का विचार खेती से जुड़े अलग-अलग संकेतों को संदर्भ में देखने और किसान को विकल्प समझाने का है। यह सहायता तभी उपयोगी है जब जानकारी भरोसेमंद हो, सीमाएं साफ हों और किसान नियंत्रण में रहे।</p><p class="lang-en" hidden="">The AGRIOS concept is to view different farm signals in context and help farmers understand options—only when information is reliable, limitations are clear and the farmer remains in control.</p></div>
+<div class="story-split">
+<div class="story-copy"><h3 class="lang-hi">एक ही सवाल को कई जरूरी बातों के साथ देखना</h3><h3 class="lang-en" hidden="">Consider a decision alongside the factors that matter</h3><p class="lang-hi">उदाहरण के लिए, सिंचाई का फैसला केवल कैलेंडर देखकर नहीं होना चाहिए। फसल का चरण, मिट्टी में नमी, आने वाला मौसम, पानी की उपलब्धता और किसान की अपनी जांच—इन सभी से तस्वीर बेहतर बन सकती है।</p><p class="lang-en" hidden="">For example, irrigation should not be considered from a calendar alone. Crop stage, soil moisture, upcoming weather, water availability and the farmer's own observations can provide a fuller picture.</p><ul><li class="lang-hi">जानकारी को एक जगह व्यवस्थित करना</li><li class="lang-hi">किसान के रिकॉर्ड और अनुभव को महत्व देना</li><li class="lang-hi">विकल्पों के साथ कारण और अनिश्चितता बताना</li><li class="lang-hi">जरूरत होने पर विशेषज्ञ से जांच की सलाह देना</li><li class="lang-en" hidden="">Organise relevant information together</li><li class="lang-en" hidden="">Value farmer records and experience</li><li class="lang-en" hidden="">Explain options, reasoning and uncertainty</li><li class="lang-en" hidden="">Recommend expert review when needed</li></ul></div>
+<div class="story-photo"><img alt="खेत में फसल की देखभाल" src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/><span class="photo-tag lang-hi">जानकारी + खेत का संदर्भ + किसान का अनुभव</span><span class="photo-tag lang-en" hidden="">Information + field context + farmer experience</span></div>
+</div>
+</div>
+<div class="story-copy detailed-explanation"><p class="lang-hi">संभावित सहायता का पहला कदम कोई बड़ा दावा या स्वचालित आदेश नहीं, बल्कि जानकारी को व्यवस्थित करना है। किसान खेत की अपनी टिप्पणी, तारीख, फोटो और काम का रिकॉर्ड जोड़ सके; मौसम या अन्य संदर्भ को उसके साथ देख सके; और समझ सके कि कौन-सी बात दर्ज है तथा कौन-सी अभी जांचनी है। यदि दो विकल्प हों तो उनके फायदे, सीमाएं और किन परिस्थितियों में वे बदल सकते हैं, यह सरल भाषा में समझाया जा सकता है। फसल की बीमारी या रासायनिक उपयोग जैसे जोखिम वाले मामलों में अनुमान को अंतिम निदान नहीं बनाना चाहिए। विशेषज्ञ की पुष्टि और स्थानीय निर्देश महत्वपूर्ण रहेंगे। ऐसी सहायता का मूल्य तभी है जब वह किसान का समय बचाने का प्रयास करे, भ्रम न बढ़ाए और निर्णय किसान के हाथ में छोड़े।</p><p class="lang-en" hidden="True">The first step in possible support is not a grand claim or an automatic instruction; it is organising information. A farmer could keep observations, dates, photos and work records, then view them alongside relevant context. The system should distinguish what is recorded from what still needs checking. Where there are choices, it can explain trade-offs, limitations and the conditions that may change the recommendation. Risk-sensitive matters such as diagnosis or chemical use must not turn a guess into a final answer; expert confirmation and local directions remain important. Support is valuable only if it aims to save effort, reduce confusion and leave the decision with the farmer.</p></div></section><section class="story-section alt" id="farmer-needs">
+<div class="wrap"><div class="story-heading"><span class="eyebrow lang-hi">किसान की जरूरतें और आने वाला कल</span><span class="eyebrow lang-en" hidden="">Farmer needs and the future</span><h2 class="lang-hi">किसान को ऐसी मदद चाहिए जो खेत की वास्तविक जिंदगी में काम आए।</h2><h2 class="lang-en" hidden="">Farmers need support that fits real farm life.</h2><p class="lang-hi">नई तकनीक तभी अपनाई जाएगी जब वह समझने में आसान, समय बचाने वाली, भरोसेमंद और किसान की परिस्थितियों के अनुकूल हो।</p><p class="lang-en" hidden="">New tools earn adoption when they are understandable, time-aware, trustworthy and suited to a farmer's circumstances.</p></div>
+<div class="story-cards">
+<article class="story-card"><img alt="खेत में निर्णय" src="https://images.unsplash.com/photo-1500930287596-c1ecf0e3f8a5?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/><div class="story-card-body"><h3 class="lang-hi">समय पर, काम की जानकारी</h3><h3 class="lang-en" hidden="">Useful information at the right time</h3><p class="lang-hi">लंबी रिपोर्ट के बजाय साफ संकेत, जरूरी संदर्भ और अगला विचार—ताकि किसान जल्दी समझ सके कि क्या जांचना है।</p><p class="lang-en" hidden="">Clear signals and context can help farmers understand what to check next without wading through unnecessary complexity.</p></div></article>
+<article class="story-card"><img alt="पानी और खेत" src="https://images.unsplash.com/photo-1516939884455-1445c8652f83?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/><div class="story-card-body"><h3 class="lang-hi">संसाधनों का बेहतर उपयोग</h3><h3 class="lang-en" hidden="">Use resources thoughtfully</h3><p class="lang-hi">पानी, खाद, ऊर्जा, मजदूरी और मशीनों के उपयोग को समझना—बिना अंधाधुंध खर्च या अनावश्यक काम बढ़ाए।</p><p class="lang-en" hidden="">Understand water, inputs, energy, labour and machinery use without encouraging waste or extra work.</p></div></article>
+<article class="story-card"><img alt="भविष्य की खेती" src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/><div class="story-card-body"><h3 class="lang-hi">जुड़ी हुई खेती की जानकारी</h3><h3 class="lang-en" hidden="">Connected farm understanding</h3><p class="lang-hi">खेत का इतिहास, मौजूदा स्थिति और आने वाले काम को साथ देखना—ताकि एक मौसम का अनुभव अगले मौसम की तैयारी में मदद करे।</p><p class="lang-en" hidden="">View field history, current conditions and upcoming work together so one season's experience informs the next.</p></div></article>
+</div>
+</div>
+<div class="story-copy detailed-explanation"><p class="lang-hi">किसान की जरूरत केवल नई तकनीक या अधिक डेटा नहीं है। उसे ऐसी जानकारी चाहिए जो उसकी भाषा में हो, कमजोर इंटरनेट या व्यस्त दिन में भी समझ आए, और बार-बार अनावश्यक संदेश न भेजे। किसान को यह जानना चाहिए कि जानकारी कहां से आई, कितनी भरोसेमंद है और किन बातों की जांच बाकी है। अलग-अलग आकार के खेत, अलग फसलें, किराये की जमीन, सीमित पानी, परिवार की खेती और व्यावसायिक खेती—सबकी प्राथमिकताएं अलग हो सकती हैं। भविष्य में मांग ऐसी सेवाओं की हो सकती है जो रिकॉर्ड रखने, मौसम और काम की योजना, लागत की तुलना, फसल निगरानी और स्थानीय विशेषज्ञ तक पहुंच में मदद करें। नई सुविधा तभी उपयोगी होगी जब उसका इस्तेमाल आसान हो, लागत उचित हो, किसान की निजता का सम्मान करे और खेत की वास्तविक जरूरत से जुड़ी हो।</p><p class="lang-en" hidden="True">Farmers do not need technology or more data for its own sake. They need information in familiar language, usable during busy days and on limited connectivity, without constant unnecessary alerts. They should be able to see where information came from, how reliable it is and what remains unverified. Small and large farms, different crops, rented land, water constraints, family farms and commercial operations may have different priorities. Future demand may include simpler records, weather and task planning, cost comparisons, crop observation and access to local expertise. A feature earns value when it is easy to use, reasonably priced, privacy-respecting and tied to a real farm need.</p></div></section><section class="story-section alt" id="agrios-marketing">
+<div class="wrap"><div class="story-heading"><span class="eyebrow lang-hi">एक पहल, एक बड़ा सवाल</span><span class="eyebrow lang-en" hidden="">A purpose worth exploring</span><h2 class="lang-hi">क्या खेती की जानकारी किसान के लिए और आसान, जुड़ी हुई और उपयोगी बन सकती है?</h2><h2 class="lang-en" hidden="">Can farm information become more connected, understandable and useful to farmers?</h2><p class="lang-hi">AGRIOS इसी सवाल से आगे बढ़ता है। हम बड़े वादे करने के बजाय किसान की वास्तविक जरूरतों को सुनना, विचारों को जांचना और भरोसे के साथ निर्माण करना चाहते हैं।</p><p class="lang-en" hidden="">AGRIOS begins with this question. Rather than make grand promises, we want to listen to real needs, examine ideas and build with trust.</p></div>
+<div class="story-split"><div class="story-photo"><img alt="फसल और खेती की मेहनत" src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/><span class="photo-tag lang-hi">किसान की मेहनत के साथ</span><span class="photo-tag lang-en" hidden="">Alongside farmers' effort</span></div><div class="story-copy"><h3 class="lang-hi">हम AGRIOS के बारे में क्या साझा करना चाहते हैं?</h3><h3 class="lang-en" hidden="">What we want people to understand</h3><p class="lang-hi">यह खेती को समझने और बेहतर निर्णयों की दिशा में एक दीर्घकालिक प्रयास है। इसकी शुरुआत किसान की बात सुनने से होती है, फिर उपयोगी जानकारी, सरल अनुभव और जिम्मेदार परीक्षण से। किसान, परिवार, कृषि विशेषज्ञ और स्थानीय समुदाय—सभी की समझ इस दिशा को बेहतर बना सकती है।</p><p class="lang-en" hidden="">This is a long-term effort toward better farm understanding and decisions. It starts by listening, then organising useful information, learning from practical experience and testing responsibly. Farmers, families, experts and communities can help shape it.</p><a class="btn btn-primary" href="farmer-survey.html"><span class="lang-hi">इस पहल को अपनी बात से दिशा दें ↗</span><span class="lang-en" hidden="">Shape the initiative with your voice ↗</span></a></div></div>
+</div>
+<div class="story-copy detailed-explanation"><p class="lang-hi">हम AGRIOS को किसी चमत्कारी समाधान के रूप में नहीं, बल्कि एक गंभीर किसान-केंद्रित प्रयास के रूप में प्रस्तुत करना चाहते हैं। इसका संदेश है कि किसान की मेहनत और अनुभव का सम्मान हो, खेती से जुड़े फैसलों को बेहतर संदर्भ मिले और नई तकनीक वास्तविक जरूरत से शुरू हो। हम चाहते हैं कि किसान, परिवार, कृषि विद्यार्थी, विशेषज्ञ और ग्रामीण समुदाय इस पहल को समझें और अपनी राय दें। किसान की प्रतिक्रिया से हमें पता चलेगा कि कौन-सी समस्या सबसे जरूरी है, कौन-सी जानकारी उपयोगी है और कौन-सा विचार जमीन पर काम करने लायक है। प्रचार का आधार स्पष्टता, ईमानदारी और सीखना होना चाहिए—न कि ऐसे परिणामों का दावा जो अभी प्रमाणित नहीं हैं।</p><p class="lang-en" hidden="True">We want to present AGRIOS not as a miracle solution, but as a serious farmer-centred effort. Its message is to respect farmers' work and experience, give decisions better context and begin technology from real needs. Farmers, families, agricultural students, experts and rural communities are invited to understand the initiative and share views. Feedback can reveal which problems matter most, what information is useful and which ideas deserve practical testing. Communication should be built on clarity, honesty and learning—not on outcomes that have not been demonstrated.</p></div></section><section class="story-section" id="curiosity">
+<div class="wrap"><div class="story-heading"><span class="eyebrow lang-hi">एक खेत, कई जुड़े सवाल</span><span class="eyebrow lang-en" hidden="">One field, connected questions</span><h2 class="lang-hi">क्या होगा अगर किसान अपनी खेती की पूरी तस्वीर एक साथ देख सके?</h2><h2 class="lang-en" hidden="">What if a farmer could see more of the farm story together?</h2><p class="lang-hi">फसल का रिकॉर्ड, मौसम का संदर्भ, पानी की स्थिति, काम की तारीखें और खर्च—इनका जुड़ाव किसान को अपने अनुभव की तुलना करने और अगली योजना पर सोचने में मदद कर सकता है। यह भविष्य की दिशा है, आज उपलब्ध सुविधा का दावा नहीं।</p><p class="lang-en" hidden="">Connected crop records, weather context, water observations, work dates and costs could help farmers compare experience and plan ahead. This is a future direction, not a claim about a currently available feature.</p></div>
+<div class="story-photo" style="max-width:850px;margin:auto"><img alt="खेत की मिट्टी और पौधों का विस्तृत दृश्य" src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/><span class="photo-tag lang-hi">सवाल पूछना ही बेहतर समझ की शुरुआत है</span><span class="photo-tag lang-en" hidden="">Good questions begin better understanding</span></div>
+</div>
+<div class="story-copy detailed-explanation"><p class="lang-hi">कल्पना कीजिए कि किसान किसी मौसम के अंत में केवल यह न देखे कि फसल कैसी हुई, बल्कि यह भी समझ सके कि उस मौसम में कौन-से काम कब हुए, पानी या अन्य संसाधन कितने उपलब्ध थे, खर्च कहां हुआ और किन परिस्थितियों ने फैसले बदले। फिर अगले मौसम में वह अपने पिछले अनुभव को नए मौसम की जानकारी के साथ रख सके। ऐसी जुड़ी हुई तस्वीर सवालों को बेहतर बना सकती है: क्या बदला? क्या दोहराना चाहिए? क्या जांचना चाहिए? यह AGRIOS की खोज और भविष्य की दिशा है, कोई वर्तमान फीचर या परिणाम का वादा नहीं।</p><p class="lang-en" hidden="True">Imagine a farmer reviewing not only how a season ended, but also when operations happened, what resources were available, where costs accumulated and which conditions changed decisions. In a later season, past experience could be considered alongside new information. A connected picture may help ask better questions: What changed? What should be repeated? What needs checking? This is an area AGRIOS hopes to explore—not a claim of a currently available feature or guaranteed outcome.</p></div></section><section class="story-section alt" id="boundaries">
+<div class="wrap"><div class="story-heading"><span class="eyebrow lang-hi">हम क्या नहीं करते</span><span class="eyebrow lang-en" hidden="">What we will not do</span><h2 class="lang-hi">भरोसा प्रचार से नहीं—सीमाएं साफ रखने से बनता है।</h2><h2 class="lang-en" hidden="">Trust grows when boundaries are clear.</h2><p class="lang-hi">AGRIOS के बारे में जानकारी साझा करते समय हम यह स्पष्ट रखना चाहते हैं कि किसान को क्या उम्मीद करनी चाहिए और क्या नहीं।</p><p class="lang-en" hidden="">We want to be clear about what farmers should—and should not—expect.</p></div>
+<div class="story-cards">
+<article class="story-card"><div class="story-card-body"><h3 class="lang-hi">कमाई या उपज की गारंटी नहीं</h3><h3 class="lang-en" hidden="">No guaranteed income or yield</h3><p class="lang-hi">मौसम, बाजार, खेती की स्थिति और कई अन्य कारण परिणाम बदलते हैं। बेहतर जानकारी का उद्देश्य जोखिम समझने में मदद करना है, निश्चित नतीजे का वादा नहीं।</p><p class="lang-en" hidden="">Weather, markets and field conditions affect outcomes. Better information can support understanding, not guarantee results.</p></div></article>
+<article class="story-card"><div class="story-card-body"><h3 class="lang-hi">किसान के अनुभव की जगह नहीं</h3><h3 class="lang-en" hidden="">Not a replacement for farmer experience</h3><p class="lang-hi">खेत को किसान सबसे करीब से जानता है। कोई भी डिजिटल सुझाव उसकी जांच, समझ और निर्णय से ऊपर नहीं होना चाहिए।</p><p class="lang-en" hidden="">The farmer knows the field best. Digital suggestions should never override observation, judgement or choice.</p></div></article>
+<article class="story-card"><div class="story-card-body"><h3 class="lang-hi">बिना जांच के अंतिम सलाह नहीं</h3><h3 class="lang-en" hidden="">No unverified final advice</h3><p class="lang-hi">फसल रोग, कीटनाशक, खाद या उपचार के मामलों में संदर्भ और विशेषज्ञ सत्यापन जरूरी हो सकते हैं। गलत जानकारी को निश्चित बताना जिम्मेदार तरीका नहीं।</p><p class="lang-en" hidden="">Crop diagnosis, pesticide, fertiliser and treatment decisions may require context and expert validation. Presenting uncertain information as certain is irresponsible.</p></div></article>
+</div>
+</div>
+<div class="story-copy detailed-explanation"><p class="lang-hi">हम स्पष्ट रूप से यह भी कहना चाहते हैं कि AGRIOS किसान की जगह खेत नहीं देख सकता और न ही हर परिस्थिति का पूरा ज्ञान रख सकता है। मौसम का पूर्वानुमान बदल सकता है, फोटो से बीमारी की पहचान गलत हो सकती है, बाजार भाव बदलते हैं और खेत में दर्ज जानकारी अधूरी हो सकती है। इसलिए हम निश्चितता का दिखावा, बिना प्रमाण के रासायनिक निर्देश, छिपे हुए खर्च, किसान की अनुमति के बिना कार्रवाई या लाभ की गारंटी नहीं करना चाहते। किसी भी भविष्य की सुविधा को सुरक्षा, विशेषज्ञ समीक्षा, परीक्षण और उपयोगकर्ता की स्पष्ट सहमति के साथ आगे बढ़ना चाहिए।</p><p class="lang-en" hidden="True">AGRIOS cannot physically inspect a field or know every local condition. Forecasts change, image-based diagnosis can be wrong, prices move and field records may be incomplete. We do not want to imply certainty, provide unsupported chemical instructions, hide costs, act without farmer permission or guarantee income. Any future capability should be developed with safeguards, expert review, testing and clear user consent.</p></div></section><section class="story-section" id="farmer-with-agrios">
+<div class="wrap"><div class="story-heading"><span class="eyebrow lang-hi">किसान के दिन में संभावित सहारा</span><span class="eyebrow lang-en" hidden="">Possible support through a farmer's day</span><h2 class="lang-hi">सुबह खेत देखने से लेकर शाम की योजना तक—जानकारी साथ चल सकती है।</h2><h2 class="lang-en" hidden="">From the morning field visit to evening planning, information could stay connected.</h2><p class="lang-hi">नीचे एक काल्पनिक उदाहरण है कि भविष्य में खेती की जानकारी किस तरह काम आ सकती है। यह वास्तविक किसान का अनुभव, उपलब्ध उत्पाद या परिणाम नहीं है।</p><p class="lang-en" hidden="">The following is an illustrative future scenario—not a real farmer story, available product or measured result.</p></div>
+<div class="story-split"><div class="story-photo"><img alt="सुबह खेत का निरीक्षण" src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/><span class="photo-tag lang-hi">एक संभावित दिन · केवल उदाहरण</span><span class="photo-tag lang-en" hidden="">An illustrative day only</span></div><div class="story-copy"><h3 class="lang-hi">दिन के अलग पड़ाव</h3><h3 class="lang-en" hidden="">Different moments in the day</h3><p><strong class="lang-hi">सुबह:</strong><strong class="lang-en" hidden="">Morning:</strong> <span class="lang-hi">खेत की स्थिति दर्ज करना और मौसम के संदर्भ को देखना।</span><span class="lang-en" hidden="">Record field observations and review weather context.</span></p><p><strong class="lang-hi">काम से पहले:</strong><strong class="lang-en" hidden="">Before work:</strong> <span class="lang-hi">जरूरी काम, उपलब्ध मजदूर और संसाधनों की योजना बनाना।</span><span class="lang-en" hidden="">Plan tasks, labour and available resources.</span></p><p><strong class="lang-hi">फसल में बदलाव:</strong><strong class="lang-en" hidden="">Crop change:</strong> <span class="lang-hi">लक्षणों की तस्वीर/नोट रखना और जरूरत पर विशेषज्ञ से पूछना।</span><span class="lang-en" hidden="">Keep notes or images of symptoms and seek expert input when needed.</span></p><p><strong class="lang-hi">शाम:</strong><strong class="lang-en" hidden="">Evening:</strong> <span class="lang-hi">आज के खर्च और काम का रिकॉर्ड, अगले दिन की तैयारी।</span><span class="lang-en" hidden="">Record today's work and costs, prepare for tomorrow.</span></p><p class="story-note lang-hi">अस्वीकरण: यह केवल समझाने के लिए बनाया गया संभावित उदाहरण है। AGRIOS अभी विकास/अनुसंधान के चरण में है। हम किसी सुविधा, बचत, उपज या लाभ का वादा नहीं करते।</p><p class="story-note lang-en" hidden="">Disclaimer: This is an illustrative scenario. AGRIOS is in research and development; no feature, saving, yield or profit is promised.</p></div></div>
+</div>
+<div class="story-copy detailed-explanation"><p class="lang-hi">यह उदाहरण केवल एक संभावित अनुभव समझाने के लिए है। मान लीजिए किसान सुबह खेत पर जाता है और पौधों की स्थिति, मिट्टी की नमी या काम की जरूरत नोट करता है। भविष्य की सहायता इन नोट्स को मौसम के संदर्भ और पिछले रिकॉर्ड के साथ व्यवस्थित दिखा सकती है। काम शुरू करने से पहले किसान मजदूर, मशीन, पानी और सामान की उपलब्धता देखता है। दिन में कोई असामान्य लक्षण दिखे तो वह फोटो और तारीख दर्ज कर सकता है, लेकिन उपचार चुनने से पहले स्थानीय कृषि विशेषज्ञ से पुष्टि लेता है। शाम को खर्च और पूरा हुआ काम लिखकर अगले दिन की योजना बनाता है। यह कहानी किसी वास्तविक किसान, लाइव सिस्टम या प्रमाणित बचत का दावा नहीं है।</p><p class="lang-en" hidden="True">This is only an illustrative future experience. A farmer might begin the day by recording crop observations, moisture or work needs. Future support could organise those notes with weather context and previous records. Before starting, the farmer checks labour, machinery, water and supplies. If unusual symptoms appear, a photo and date may be recorded, while treatment is confirmed with a local agricultural expert. In the evening, work and expenses are noted for the next day's plan. This is not a real farmer story, live system or verified saving.</p></div></section><section class="story-section" id="farmer-voices">
+<div class="wrap"><div class="story-heading"><span class="eyebrow lang-hi">किसान के बारे में एक जरूरी बात</span><span class="eyebrow lang-en" hidden="">A note about farmers</span>
+<h2 class="lang-hi">किसान एक जैसा नहीं होता—और उसकी जरूरत भी एक जैसी नहीं होती।</h2><h2 class="lang-en" hidden="">Farmers are not all the same, and their needs are not identical.</h2>
+<p class="lang-hi">किसान की आवाज सुनते समय खेत का आकार, फसल, क्षेत्र, पानी, परिवार की भूमिका, संसाधन और अनुभव का सम्मान जरूरी है। किसी किसान को केवल “छोटा किसान” या “बड़ा किसान” कहकर उसकी पूरी परिस्थिति नहीं समझी जा सकती। कई किसान खेती के साथ पशुपालन, मजदूरी, व्यापार या परिवार के दूसरे काम भी संभालते हैं। कुछ नई तकनीक अपनाना चाहते हैं, कुछ पहले उसका भरोसा और फायदा समझना चाहते हैं। AGRIOS को ऐसी विविधता समझनी चाहिए—और किसान से सीखना चाहिए, उसके बारे में अनुमान नहीं लगाना चाहिए।</p>
+<p class="lang-en" hidden="">When listening to farmers, respect differences in farm size, crop, region, water, family role, resources and experience. A label such as small or large farmer cannot explain a whole situation. Many farmers combine crop production with livestock, wage work, trade or other family responsibilities. Some are eager to try new tools; others need to understand trust and value first. AGRIOS should recognise this diversity and learn from farmers rather than make assumptions about them.</p>
+</div><div class="story-split"><div class="story-photo"><img alt="ग्रामीण खेत और किसान समुदाय" src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/><span class="photo-tag lang-hi">हर किसान की आवाज मायने रखती है</span><span class="photo-tag lang-en" hidden="">Every farmer's voice matters</span></div><div class="story-copy"><h3 class="lang-hi">आपकी जानकारी क्यों जरूरी है?</h3><h3 class="lang-en" hidden="">Why your experience matters</h3><p class="lang-hi">किसान बता सकता है कि असली समस्या कब आती है, अभी उसका समाधान कैसे किया जाता है, कौन-सी सलाह काम आई और किस बात से नुकसान या अतिरिक्त मेहनत हुई। यही अनुभव किसी भी नई पहल को जमीन से जुड़ा रखता है।</p><p class="lang-en" hidden="">Farmers can explain when a challenge occurs, how they handle it today, what advice helped and what caused loss or extra effort. This experience keeps any new initiative grounded in real life.</p></div></div></div></section><section class="method" id="approach">
+<div class="wrap">
+<div class="section-head">
+<span class="eyebrow lang-hi">हमारा तरीका</span><span class="eyebrow lang-en" hidden="">Our approach</span>
+<h2 class="lang-hi">सिर्फ सलाह नहीं।<br/>फैसले के पीछे की समझ भी।</h2><h2 class="lang-en" hidden="">Not just suggestions.<br/>Understand the reasoning, too.</h2>
+<p class="lang-hi">हम खेती से जुड़ी जानकारी को संदर्भ में देखने की दिशा में काम कर रहे हैं। किसी भी सुझाव से पहले सवाल, प्रमाण और सीमाएं समझना जरूरी है।</p><p class="lang-en" hidden="">We are working toward understanding farm information in context. Questions, evidence and limitations should be considered before any suggestion.</p>
+</div>
+<div class="steps">
+<div class="step"><b>STEP 01</b><h3 class="lang-hi">खेत को समझें</h3><h3 class="lang-en" hidden="">Understand the field</h3><p class="lang-hi">फसल, खेत, मौसम, पानी और किसान की जरूरत।</p><p class="lang-en" hidden="">Crop, field, weather, water and farmer needs.</p><div class="step-arrow">↓</div></div>
+<div class="step"><b>STEP 02</b><h3 class="lang-hi">जानकारी जांचें</h3><h3 class="lang-en" hidden="">Check the information</h3><p class="lang-hi">उपलब्ध प्रमाण, भरोसेमंद स्रोत और कमी।</p><p class="lang-en" hidden="">Available evidence, reliable sources and gaps.</p><div class="step-arrow">↓</div></div>
+<div class="step"><b>STEP 03</b><h3 class="lang-hi">विकल्प समझें</h3><h3 class="lang-en" hidden="">Compare options</h3><p class="lang-hi">संभावित फायदे, खर्च और जोखिम।</p><p class="lang-en" hidden="">Possible benefits, costs and risks.</p><div class="step-arrow">↓</div></div>
+<div class="step"><b>STEP 04</b><h3 class="lang-hi">फैसला किसान का</h3><h3 class="lang-en" hidden="">Farmer decides</h3><p class="lang-hi">किसान और विशेषज्ञ की समझ के साथ।</p><p class="lang-en" hidden="">With farmer and expert judgement.</p><div class="step-arrow">↓</div></div>
+<div class="step"><b>STEP 05</b><h3 class="lang-hi">नतीजा सीखें</h3><h3 class="lang-en" hidden="">Learn from outcomes</h3><p class="lang-hi">क्या हुआ, क्या बदला और आगे क्या सुधारें।</p><p class="lang-en" hidden="">What happened, what changed and what to improve.</p></div>
+</div>
+</div>
+<div class="story-copy detailed-explanation">
+<p class="lang-hi">हमारा तरीका किसान की वास्तविक समस्या से शुरू होता है। पहले हम समझते हैं कि परेशानी कब आती है, किसान आज क्या करता है, कौन-सी जानकारी उपलब्ध है और किस जगह समय या खर्च बढ़ता है। फिर उस जरूरत को सरल रूप में व्यवस्थित करते हैं। उसके बाद ही यह तय किया जा सकता है कि रिकॉर्ड, जानकारी, तुलना या भविष्य की डिजिटल सहायता में से क्या उपयोगी होगा। हर विचार को सीधे खेत में लागू मान लेना सही नहीं; स्थानीय परिस्थिति, कृषि विशेषज्ञों की राय और नियंत्रित परीक्षण जरूरी हैं। फीडबैक मिलने पर हम सुधार करेंगे और जो काम भरोसेमंद न हो उसे आगे बढ़ाने की जल्दबाजी नहीं करेंगे।</p>
+<p class="lang-en" hidden="">Our approach starts with a real farmer problem. We first understand when it occurs, what the farmer does today, what information is available and where time or cost increases. We then organise the need in a simple way. Only after that can we assess whether records, information, comparisons or future digital support would help. An idea should not be assumed ready for field use; local context, agronomic review and controlled testing matter. We will improve through feedback and avoid rushing forward with anything that is not trustworthy.</p>
+</div></section><section class="story-section" id="useful-information">
+<div class="wrap"><div class="story-heading"><span class="eyebrow lang-hi">काम की जानकारी</span><span class="eyebrow lang-en" hidden="">Useful information</span><h2 class="lang-hi">समझें, तुलना करें—और अपने खेत के हिसाब से सोचें।</h2><h2 class="lang-en" hidden="">Understand, compare and think in your field's context.</h2><p class="lang-hi">किसान को ऐसी जानकारी उपयोगी हो सकती है जो किसी एक जवाब पर जोर देने के बजाय अलग परिस्थितियों का फर्क समझाए।</p><p class="lang-en" hidden="">Information can be more useful when it explains differences between situations instead of pushing one answer.</p></div>
+<div class="story-compare"><div class="compare-panel"><h3 class="lang-hi">स्थिति A · पानी सीमित</h3><h3 class="lang-en" hidden="">Situation A · Limited water</h3><p class="lang-hi">फसल का चरण, मिट्टी की नमी, पानी की गुणवत्ता और उपलब्ध मात्रा पर ध्यान देना। सिंचाई की जरूरत खेत देखकर और स्थानीय सलाह से तय करें।</p><p class="lang-en" hidden="">Consider crop stage, soil moisture, water quality and supply. Decide irrigation from field observations and local guidance.</p></div><div class="compare-panel future"><h3 class="lang-hi">स्थिति B · पानी उपलब्ध, पर खर्च बढ़ रहा</h3><h3 class="lang-en" hidden="">Situation B · Water available, costs rising</h3><p class="lang-hi">सिंचाई का समय, ऊर्जा खर्च, उपकरण की स्थिति और फसल की जरूरत को साथ समझना। ज्यादा पानी देना हमेशा बेहतर नहीं होता।</p><p class="lang-en" hidden="">Review timing, energy cost, equipment and crop needs together. More water is not automatically better.</p></div><div class="compare-panel"><h3 class="lang-hi">स्थिति C · फसल में असामान्य लक्षण</h3><h3 class="lang-en" hidden="">Situation C · Unusual crop symptoms</h3><p class="lang-hi">तस्वीर, लक्षण कब शुरू हुए, खेत का हिस्सा, हाल के काम और मौसम—इनका रिकॉर्ड मदद कर सकता है। पहचान और उपचार के लिए सत्यापन जरूरी है।</p><p class="lang-en" hidden="">Photos, onset, affected area, recent operations and weather records may help. Diagnosis and treatment need validation.</p></div><div class="compare-panel future"><h3 class="lang-hi">स्थिति D · कटाई के बाद नई योजना</h3><h3 class="lang-en" hidden="">Situation D · Planning after harvest</h3><p class="lang-hi">पिछले खर्च, फसल का अनुभव, बाजार की जानकारी, खेत की तैयारी और उपलब्ध संसाधनों को अगली योजना में साथ देखना।</p><p class="lang-en" hidden="">Bring previous costs, crop experience, market information, field preparation and available resources into next-season planning.</p></div></div>
+<p class="story-note lang-hi">ये तुलना समझाने के लिए है, व्यक्तिगत कृषि सलाह नहीं। वास्तविक फैसला स्थानीय परिस्थिति, खेत निरीक्षण और योग्य विशेषज्ञ की सलाह के आधार पर लें।</p><p class="story-note lang-en" hidden="">These comparisons are explanatory, not personal agronomic advice. Use local conditions, field inspection and qualified guidance.</p>
+</div>
+<div class="story-copy detailed-explanation"><p class="lang-hi">तुलना करते समय सबसे पहले परिस्थिति समान है या नहीं, यह देखना जरूरी है। दो खेतों की फसल एक हो सकती है, लेकिन बुवाई की तारीख, मिट्टी, पानी, किस्म, मौसम, मजदूरी और खर्च अलग हो सकते हैं। इसलिए किसी पड़ोसी की सफलता या इंटरनेट पर दिखी सलाह को बिना संदर्भ अपनाना जोखिम भरा हो सकता है। उपयोगी तुलना में रिकॉर्ड की तारीख, स्रोत, अनुमान और वास्तविक माप के बीच फर्क स्पष्ट होना चाहिए। AGRIOS का सार्वजनिक उद्देश्य ऐसी समझ को बढ़ावा देना है—ताकि किसान सवाल पूछ सके, जानकारी जांच सके और अपने खेत के लिए उचित निर्णय ले सके।</p><p class="lang-en" hidden="True">Before comparing situations, check whether the conditions are actually similar. Two fields may grow the same crop but differ in sowing date, soil, water, variety, weather, labour and cost. Copying a neighbour's result or online advice without context can be risky. Useful comparisons should distinguish dates, sources, estimates and actual measurements. AGRIOS aims to encourage this kind of understanding so farmers can ask questions, verify information and make decisions suited to their own fields.</p></div></section><section class="story-section alt" id="vision">
+<div class="wrap"><div class="story-band"><div><span class="eyebrow lang-hi" style="color:#d9bd78">AGRIOS की दृष्टि</span><span class="eyebrow lang-en" hidden="" style="color:#d9bd78">The AGRIOS vision</span><h2 class="lang-hi">ऐसी खेती-सहायता, जो खेत की पूरी कहानी समझने में मदद करे।</h2><h2 class="lang-en" hidden="">Farm support that helps understand the whole story of a field.</h2><p class="lang-hi">हमारी दीर्घकालिक दृष्टि है कि खेती से जुड़ी जानकारी अलग-अलग टुकड़ों में न रहे। किसान अपने खेत का इतिहास, आज की स्थिति, संसाधन, काम, लागत और संभावित विकल्पों को एक व्यापक नजर से समझ सके। यह दृष्टि किसान की स्वतंत्रता, स्थानीय अनुभव और जिम्मेदार तकनीक के साथ आगे बढ़ेगी।</p><p class="lang-en" hidden="">Our long-term vision is to connect farm information rather than leave it in separate pieces. Farmers could understand field history, current conditions, resources, work, costs and possible choices in a broader view—while preserving farmer autonomy, local knowledge and responsible technology.</p></div><img alt="विस्तृत खेत और कृषि परिदृश्य" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/></div>
+</div>
+<div class="story-copy detailed-explanation"><p class="lang-hi">AGRIOS की दीर्घकालिक दृष्टि है कि किसान को अपने खेत के बारे में बिखरी हुई जानकारी के बीच अकेले न रहना पड़े। एक व्यापक दृष्टि में खेत का इतिहास, फसल की वर्तमान स्थिति, मौसम, पानी, मिट्टी, संसाधन, काम की समयरेखा, खर्च और बाजार से जुड़े संदर्भ शामिल हो सकते हैं। ऐसी व्यवस्था किसान को केवल एक जवाब नहीं, बल्कि विकल्पों को समझने और अपने अनुभव से तुलना करने का अवसर दे सकती है। भविष्य में जहां तकनीक भरोसेमंद और सुरक्षित हो, वहां वह रिकॉर्ड, निगरानी या अनुमति-आधारित काम में मदद कर सकती है। लेकिन दिशा हमेशा किसान की स्वतंत्रता, स्थानीय कृषि ज्ञान, पर्यावरण और जिम्मेदार विकास के साथ जुड़ी रहेगी।</p><p class="lang-en" hidden="True">AGRIOS's long-term vision is that farmers should not have to navigate disconnected information alone. A broader field view could bring together history, current crop condition, weather, water, soil, resources, operation timelines, costs and market context. Such a view may help farmers understand options and compare them with their own experience rather than receive a single unexplained answer. Where technology becomes reliable and safe, it may assist with records, monitoring or permission-based tasks. The direction remains grounded in farmer autonomy, local agricultural knowledge, environmental care and responsible development.</p></div></section><section class="story-section alt" id="current-stage">
+<div class="wrap"><div class="story-heading"><span class="eyebrow lang-hi">AGRIOS की वर्तमान स्थिति</span><span class="eyebrow lang-en" hidden="">Where AGRIOS stands today</span><h2 class="lang-hi">पहले समझना और जांचना। फिर जिम्मेदारी से बनाना।</h2><h2 class="lang-en" hidden="">Understand and validate first. Then build responsibly.</h2><p class="lang-hi">AGRIOS अभी अनुसंधान, योजना और विकास के चरण में है। यह वेबसाइट पहल का परिचय और किसान की जरूरतें समझने का माध्यम है—इसे पूरी तरह तैयार सेवा का प्रदर्शन न समझें।</p><p class="lang-en" hidden="">AGRIOS is in research, planning and development. This website introduces the initiative and gathers farmer needs; it is not a demonstration of a fully released service.</p></div>
+<div class="stage-list"><div class="stage-step"><b>01 · सुनना</b><span class="lang-hi">किसानों के अनुभव, समस्याएं और प्राथमिकताएं समझना।</span><span class="lang-en" hidden="">Listen to farmer experience and priorities.</span></div><div class="stage-step"><b>02 · व्यवस्थित करना</b><span class="lang-hi">उपयोगी जानकारी और जरूरतों को साफ रूप देना।</span><span class="lang-en" hidden="">Organise useful information and needs.</span></div><div class="stage-step"><b>03 · जांचना</b><span class="lang-hi">विशेषज्ञ समीक्षा और नियंत्रित परीक्षण की तैयारी।</span><span class="lang-en" hidden="">Prepare expert review and controlled testing.</span></div><div class="stage-step"><b>04 · सुधारना</b><span class="lang-hi">फीडबैक के आधार पर छोटे, जिम्मेदार कदम।</span><span class="lang-en" hidden="">Improve through feedback and careful steps.</span></div></div>
+</div>
+<div class="story-copy detailed-explanation"><p class="lang-hi">इस समय प्राथमिकता किसान की जरूरतों को समझना, विचारों को व्यवस्थित करना और जिम्मेदार विकास की तैयारी करना है। वेबसाइट और सर्वे का उद्देश्य वास्तविक अनुभव सुनना है। किसी भी डिजिटल सलाह या कृषि संबंधी सुविधा को उपयोगी मानने से पहले उसके डेटा, सीमाओं, विशेषज्ञ समीक्षा और खेत में परीक्षण की जरूरत होगी। आगे बढ़ने का मतलब केवल अधिक फीचर जोड़ना नहीं, बल्कि जो बनाया जाए उसे स्पष्ट, सुरक्षित, उपयोगी और भरोसेमंद बनाना है।</p><p class="lang-en" hidden="True">At this stage, the priority is to understand farmer needs, organise ideas and prepare for responsible development. The website and survey are intended to hear real experiences. Before any digital recommendation or agricultural capability is treated as useful, its data, limitations, expert review and field testing need consideration. Progress is not simply adding more features; it is making what is built clear, safe, useful and trustworthy.</p></div></section><section class="story-section" id="field-picture">
+<div class="wrap"><div class="story-heading"><span class="eyebrow lang-hi">एक खेत की जुड़ी हुई तस्वीर</span><span class="eyebrow lang-en" hidden="">A connected picture of one field</span><h2 class="lang-hi">खेत की जानकारी को अलग-अलग नहीं, साथ समझने का विचार।</h2><h2 class="lang-en" hidden="">The idea: understand field information together, not in isolation.</h2><p class="lang-hi">भविष्य में खेत के रिकॉर्ड, फसल की स्थिति, पानी, मौसम और लागत को एक साथ देखने से योजना बनाने में संदर्भ मिल सकता है। नीचे केवल एक डिजाइन अवधारणा है।</p><p class="lang-en" hidden="">In the future, viewing records, crop condition, water, weather and costs together could provide planning context. This is only a design concept.</p></div>
+<div class="story-split"><div class="field-concept"><div class="field-top"><h3 class="lang-hi">खेत का उदाहरण</h3><h3 class="lang-en" hidden="">Illustrative field</h3><span class="field-status">CONCEPT ONLY</span></div><div class="field-data"><div><small class="lang-hi">फसल रिकॉर्ड</small><small class="lang-en" hidden="">Crop record</small><strong class="lang-hi">जांच बाकी</strong><strong class="lang-en" hidden="">Needs review</strong></div><div><small class="lang-hi">पानी का रिकॉर्ड</small><small class="lang-en" hidden="">Water record</small><strong class="lang-hi">अधूरा</strong><strong class="lang-en" hidden="">Incomplete</strong></div><div><small class="lang-hi">खर्च का हिसाब</small><small class="lang-en" hidden="">Cost record</small><strong class="lang-hi">दर्ज करें</strong><strong class="lang-en" hidden="">Add records</strong></div><div><small class="lang-hi">मौसम संदर्भ</small><small class="lang-en" hidden="">Weather context</small><strong class="lang-hi">स्थानीय जांच</strong><strong class="lang-en" hidden="">Local check</strong></div></div><p class="story-note lang-hi">कोई वास्तविक खेत, माप, प्रतिशत, लाइव डेटा या परिणाम नहीं दिखाया गया।</p><p class="story-note lang-en" hidden="">No real field, measurement, percentage, live data or outcome is shown.</p></div><div class="story-photo"><img alt="मिट्टी और पौधों के साथ खेत का दृश्य" src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/></div></div>
+</div>
+</section><section class="challenge-section" id="challenges">
+<div class="wrap">
+<div class="section-head">
+<span class="eyebrow lang-hi">खेती की असली तस्वीर</span><span class="eyebrow lang-en" hidden="">Real farm life</span>
+<h2 class="lang-hi">हर मौसम में सवाल बदलते हैं।<br/>किसान की मेहनत नहीं।</h2><h2 class="lang-en" hidden="">Questions change with every season.<br/>The farmer's effort never does.</h2>
+<p class="lang-hi">कई बार जानकारी अलग-अलग जगह होती है, समय कम होता है और गलती की कीमत ज्यादा। खेती की योजना बनाते समय इन बातों को साथ देखना जरूरी है।</p><p class="lang-en" hidden="">Information can be scattered, time is limited, and mistakes can be costly. Farm planning works better when these factors are considered together.</p>
+</div>
+<div class="challenge-grid">
+<article class="challenge"><div class="symbol">☀</div><h3 class="lang-hi">मौसम और सही समय</h3><h3 class="lang-en" hidden="">Weather &amp; timing</h3><p class="lang-hi">बुवाई, सिंचाई और कटाई के फैसलों पर मौसम का असर।</p><p class="lang-en" hidden="">Weather affects sowing, irrigation and harvest decisions.</p></article>
+<article class="challenge"><div class="symbol">◉</div><h3 class="lang-hi">मिट्टी और पानी</h3><h3 class="lang-en" hidden="">Soil &amp; water</h3><p class="lang-hi">मिट्टी की स्थिति, पानी की उपलब्धता और खारेपन की चिंता।</p><p class="lang-en" hidden="">Soil condition, water availability and salinity concerns.</p></article>
+<article class="challenge"><div class="symbol">♧</div><h3 class="lang-hi">फसल की परेशानी</h3><h3 class="lang-en" hidden="">Crop concerns</h3><p class="lang-hi">लक्षण समझना, सही जानकारी जुटाना और विकल्पों पर विचार।</p><p class="lang-en" hidden="">Understanding symptoms, gathering evidence and considering options.</p></article>
+<article class="challenge"><div class="symbol">₹</div><h3 class="lang-hi">खर्च और बाजार</h3><h3 class="lang-en" hidden="">Costs &amp; market</h3><p class="lang-hi">बीज, खाद, मजदूरी, मशीन और बिक्री से जुड़े फैसले।</p><p class="lang-en" hidden="">Decisions about seed, inputs, labour, machinery and selling.</p></article>
+</div>
+</div>
+</section><section class="journey">
+<div class="wrap journey-grid">
+<div class="journey-photo"><img alt="किसान खेत में फसल का निरीक्षण करते हुए" src="https://images.unsplash.com/photo-1523712999610-f77fbcfc3843?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/><div class="photo-caption lang-hi">खेती सिर्फ एक फसल नहीं—पूरे मौसम की योजना है।</div><div class="photo-caption lang-en" hidden="">Farming is more than one crop—it is a season of decisions.</div></div>
+<div>
+<div class="section-head">
+<span class="eyebrow lang-hi">मौसम के साथ</span><span class="eyebrow lang-en" hidden="">Across the season</span>
+<h2 class="lang-hi">फसल के हर पड़ाव पर,<br/>अलग जानकारी काम आती है।</h2><h2 class="lang-en" hidden="">At every stage of a crop,<br/>different information matters.</h2>
+<p class="lang-hi">एक उपयोगी खेती-सहायक को खेत की पूरी कहानी समझने की कोशिश करनी चाहिए—शुरुआत की योजना से लेकर फसल के नतीजे तक।</p><p class="lang-en" hidden="">A useful farm companion should try to understand the whole field story—from the first plan to the season's outcome.</p>
+</div>
+<div class="season-list">
+<div class="season"><div class="season-num">01</div><div><h3 class="lang-hi">बुवाई से पहले</h3><h3 class="lang-en" hidden="">Before sowing</h3><p class="lang-hi">फसल विकल्प, मिट्टी-पानी की जानकारी, मौसम और शुरुआती खर्च का अंदाजा।</p><p class="lang-en" hidden="">Crop options, soil and water context, weather and an estimate of initial costs.</p></div></div>
+<div class="season"><div class="season-num">02</div><div><h3 class="lang-hi">फसल बढ़ने के दौरान</h3><h3 class="lang-en" hidden="">While the crop grows</h3><p class="lang-hi">सिंचाई, पोषण, कीट-रोग के संकेत और समय पर निरीक्षण।</p><p class="lang-en" hidden="">Irrigation, nutrition, pest or disease signs and timely field checks.</p></div></div>
+<div class="season"><div class="season-num">03</div><div><h3 class="lang-hi">कटाई और बिक्री के समय</h3><h3 class="lang-en" hidden="">At harvest and sale</h3><p class="lang-hi">कटाई की तैयारी, भंडारण, ढुलाई, बाजार भाव और बिक्री के विकल्प।</p><p class="lang-en" hidden="">Harvest preparation, storage, transport, market prices and selling options.</p></div></div>
+<div class="season"><div class="season-num">04</div><div><h3 class="lang-hi">अगले मौसम की तैयारी</h3><h3 class="lang-en" hidden="">Preparing for next season</h3><p class="lang-hi">वास्तविक खर्च, काम और परिणाम दर्ज करके अगली योजना बेहतर बनाना।</p><p class="lang-en" hidden="">Recording actual costs, work and outcomes to improve the next plan.</p></div></div>
+</div>
+</div>
+</div>
+</section><section class="field-section">
+<div class="wrap">
+<div class="section-head">
+<span class="eyebrow lang-hi">एक खेत, पूरी तस्वीर</span><span class="eyebrow lang-en" hidden="">One field, a fuller picture</span>
+<h2 class="lang-hi">खेत की जानकारी बिखरी न रहे।</h2><h2 class="lang-en" hidden="">Keep your field information connected.</h2>
+<p class="lang-hi">भविष्य की खेती-सहायता में खेत का रिकॉर्ड, फसल की स्थिति, पानी, खर्च और मौसम को साथ देखने की सोच है। नीचे केवल एक उदाहरणात्मक रूप है—यह किसी लाइव उत्पाद का स्क्रीनशॉट या वास्तविक खेत का डेटा नहीं है।</p><p class="lang-en" hidden="">Future farm support could bring field records, crop condition, water, costs and weather into one view. The sample below is illustrative—not a live product screenshot or real farm data.</p>
+</div>
+<div class="field-layout">
+<div class="field-card">
+<div class="field-top"><h3 class="lang-hi">खेत का उदाहरण</h3><h3 class="lang-en" hidden="">Illustrative field</h3><span class="tag lang-hi">डेमो अवधारणा</span><span class="tag lang-en" hidden="">Concept only</span></div>
+<div class="field-metrics">
+<div class="metric"><small class="lang-hi">फसल की स्थिति</small><small class="lang-en" hidden="">Crop status</small><strong class="lang-hi">निरीक्षण जरूरी</strong><strong class="lang-en" hidden="">Check needed</strong><div class="bar"><i style="width:62%"></i></div></div>
+<div class="metric"><small class="lang-hi">पानी का रिकॉर्ड</small><small class="lang-en" hidden="">Water record</small><strong class="lang-hi">जानकारी अधूरी</strong><strong class="lang-en" hidden="">Incomplete</strong><div class="bar"><i style="width:40%"></i></div></div>
+<div class="metric"><small class="lang-hi">खर्च का हिसाब</small><small class="lang-en" hidden="">Cost tracking</small><strong class="lang-hi">दर्ज करें</strong><strong class="lang-en" hidden="">Record costs</strong><div class="bar"><i style="width:54%"></i></div></div>
+<div class="metric"><small class="lang-hi">मौसम संदर्भ</small><small class="lang-en" hidden="">Weather context</small><strong class="lang-hi">स्थानीय जांच</strong><strong class="lang-en" hidden="">Local check</strong><div class="bar"><i style="width:72%"></i></div></div>
+</div>
+<p class="field-note lang-hi">कोई प्रतिशत या परिणाम वास्तविक माप नहीं है। उदाहरण केवल यह दिखाता है कि खेत की जानकारी किस तरह व्यवस्थित की जा सकती है।</p><p class="field-note lang-en" hidden="">No percentages or outcomes represent real measurements. This example only shows how field information might be organised.</p>
+</div>
+<div class="example-card">
+<img alt="खेती के लिए मिट्टी और खेत का निरीक्षण" src="https://images.unsplash.com/photo-1500534623283-312aadah485b?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/>
+<div class="example-copy"><span class="eyebrow lang-hi">एक साधारण उदाहरण</span><span class="eyebrow lang-en" hidden="">A simple example</span>
+<h3 class="lang-hi">सिंचाई का फैसला—सिर्फ अंदाज से नहीं।</h3><h3 class="lang-en" hidden="">An irrigation decision—not based on guesswork alone.</h3>
+<p class="lang-hi">मिट्टी की नमी, फसल का चरण, आने वाला मौसम और पानी की उपलब्धता साथ देखकर किसान को विकल्प समझने में मदद मिल सकती है।</p><p class="lang-en" hidden="">Considering soil moisture, crop stage, upcoming weather and water availability together may help a farmer understand the options.</p>
+<p class="example-disclaimer lang-hi">यह समझाने के लिए बनाया गया उदाहरण है, किसी किसान का वास्तविक अनुभव या परिणाम नहीं।</p><p class="example-disclaimer lang-en" hidden="">This is an explanatory example, not a real farmer story or measured result.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section class="roadmap-section" id="roadmap">
+<div class="wrap">
+<div class="section-head">
+<span class="eyebrow lang-hi">जिम्मेदारी के साथ आगे</span><span class="eyebrow lang-en" hidden="">Building responsibly</span>
+<h2 class="lang-hi">पहले भरोसा और उपयोगिता।<br/>फिर बड़े कदम।</h2><h2 class="lang-en" hidden="">First trust and usefulness.<br/>Then bigger steps.</h2>
+<p class="lang-hi">यह पहल अभी विकास और किसान-समझ के चरण में है। हम उपयोगी चीजें छोटे कदमों में बनाना, जांचना और सुधारना चाहते हैं।</p><p class="lang-en" hidden="">This initiative is in the research and development stage. We aim to build useful things in small steps, test them and improve them.</p>
+</div>
+<div class="roadmap">
+<article class="roadmap-item"><span class="phase">PHASE 01</span><h3 class="lang-hi">किसान की बात सुनना</h3><h3 class="lang-en" hidden="">Listen to farmers</h3><p class="lang-hi">वास्तविक जरूरतें, चुनौतियां और खेती का अनुभव समझना।</p><p class="lang-en" hidden="">Understand real needs, challenges and farming experience.</p></article>
+<article class="roadmap-item"><span class="phase">PHASE 02</span><h3 class="lang-hi">जानकारी व्यवस्थित करना</h3><h3 class="lang-en" hidden="">Organise useful information</h3><p class="lang-hi">खेत के रिकॉर्ड और व्यावहारिक ज्ञान को जोड़ने की तैयारी।</p><p class="lang-en" hidden="">Prepare to connect field records and practical knowledge.</p></article>
+<article class="roadmap-item"><span class="phase">PHASE 03</span><h3 class="lang-hi">जांच के साथ सहायता</h3><h3 class="lang-en" hidden="">Support with validation</h3><p class="lang-hi">विशेषज्ञ समीक्षा और नियंत्रित खेत-परीक्षण के बाद सुधार।</p><p class="lang-en" hidden="">Improve after expert review and controlled field testing.</p></article>
+<article class="roadmap-item"><span class="phase">PHASE 04</span><h3 class="lang-hi">किसान की अनुमति से</h3><h3 class="lang-en" hidden="">With farmer permission</h3><p class="lang-hi">भविष्य में उपयोगी कार्यों का सुरक्षित और स्पष्ट नियंत्रण।</p><p class="lang-en" hidden="">Clear, safe control for useful future actions.</p></article>
+</div>
+</div>
+</section><section class="promise">
+<div class="wrap promise-grid">
+<div class="section-head">
+<span class="eyebrow lang-hi">भरोसा सबसे जरूरी</span><span class="eyebrow lang-en" hidden="">Trust comes first</span>
+<h2 class="lang-hi">किसान को साफ बात मिलनी चाहिए।</h2><h2 class="lang-en" hidden="">Farmers deserve clear, honest information.</h2>
+<p class="lang-hi">खेती में गलत सलाह नुकसान पहुंचा सकती है। इसलिए हमारी सोच में जानकारी की सीमा बताना और जरूरत पड़ने पर विशेषज्ञ की सलाह लेना भी शामिल है।</p><p class="lang-en" hidden="">Wrong advice can cause real harm in farming. Our approach includes communicating uncertainty and seeking expert input when needed.</p>
+</div>
+<div class="promise-box">
+<ul class="promise-list">
+<li><span class="check">✓</span><span class="lang-hi">कम भरोसे वाली जानकारी को निश्चित सच की तरह नहीं दिखाना।</span><span class="lang-en" hidden="">Never present uncertain information as certain.</span></li>
+<li><span class="check">✓</span><span class="lang-hi">फसल रोग या रसायन संबंधी सलाह को जांच और विशेषज्ञ समीक्षा के बिना अंतिम न मानना।</span><span class="lang-en" hidden="">Do not treat crop diagnosis or chemical guidance as final without validation and expert review.</span></li>
+<li><span class="check">✓</span><span class="lang-hi">किसान की अनुमति के बिना मशीन, पंप या कोई कार्रवाई नियंत्रित न करना।</span><span class="lang-en" hidden="">No machine, pump or action control without farmer permission.</span></li>
+<li><span class="check">✓</span><span class="lang-hi">किसान की जानकारी का सम्मान और जिम्मेदार उपयोग।</span><span class="lang-en" hidden="">Respectful and responsible use of farmers' information.</span></li>
+<li><span class="check">✓</span><span class="lang-hi">मुनाफे या पैदावार की गारंटी नहीं—सिर्फ बेहतर समझ और निर्णय-सहायता का लक्ष्य।</span><span class="lang-en" hidden="">No guaranteed profit or yield—only the aim of better understanding and decision support.</span></li>
+</ul>
+</div>
+</div>
+</section><section class="cta">
+<div class="wrap">
+<div class="cta-shell">
+<div class="cta-copy"><span class="eyebrow lang-hi">आपकी बात से शुरुआत</span><span class="eyebrow lang-en" hidden="">It starts with your voice</span>
+<h2 class="lang-hi">आपके खेत की सबसे बड़ी चुनौती क्या है?</h2><h2 class="lang-en" hidden="">What is the biggest challenge on your farm?</h2>
+<p class="lang-hi">कुछ मिनट देकर अपनी समस्या, अनुभव या सुझाव साझा करें। आपकी बात हमें खेती की वास्तविक जरूरतें समझने में मदद करेगी।</p><p class="lang-en" hidden="">Take a few minutes to share a challenge, experience or suggestion. Your voice can help us understand real farming needs.</p>
+</div>
+<div class="cta-action"><a class="btn btn-primary" href="farmer-survey.html"><span class="lang-hi">किसान सर्वे में भाग लें ↗</span><span class="lang-en" hidden="">Take the farmer survey ↗</span></a></div>
+</div>
+</div>
+</section></main>
+<footer class="footer">
+<div class="wrap footer-inner">
+<div><strong class="lang-hi">खेती के फैसले</strong><strong class="lang-en" hidden="">Farm Decisions</strong><p class="lang-hi">किसान-केंद्रित सोच • उपयोगी जानकारी • जिम्मेदार विकास</p><p class="lang-en" hidden="">Farmer-first thinking • Useful information • Responsible development</p></div>
+<div class="footer-links"><a href="#home"><span class="lang-hi">ऊपर जाएं ↑</span><span class="lang-en" hidden="">Back to top ↑</span></a><a href="farmer-survey.html"><span class="lang-hi">किसान सर्वे</span><span class="lang-en" hidden="">Farmer survey</span></a></div>
+</div>
+</footer>
 <script>
-const toggle=document.getElementById('langToggle');
-toggle.addEventListener('click',()=>{
- const english=document.body.classList.toggle('english');
- document.documentElement.lang=english?'en':'hi';
- toggle.textContent=english?'हिंदी':'English';
-});
+(function(){
+ const toggle=document.getElementById('languageToggle');
+ let current='hi';
+ function setLanguage(lang){
+   current=lang;
+   document.documentElement.lang=lang;
+   document.querySelectorAll('.lang-hi').forEach(el=>el.hidden=lang!=='hi');
+   document.querySelectorAll('.lang-en').forEach(el=>el.hidden=lang!=='en');
+   toggle.textContent=lang==='hi'?'English':'हिन्दी';
+   toggle.setAttribute('aria-label',lang==='hi'?'Switch to English':'हिन्दी में देखें');
+ }
+ toggle.addEventListener('click',()=>setLanguage(current==='hi'?'en':'hi'));
+ setLanguage('hi');
+})();
 </script>
 </body>
 </html>
