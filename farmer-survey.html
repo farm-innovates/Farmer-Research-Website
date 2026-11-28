@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183b2b">
+<title>Farmer Voice — AGRIOS Research</title>
+<style>
+:root{--forest:#183b2b;--green:#2f6948;--sage:#dfeadf;--paper:#f6f7f1;--ink:#203128;--muted:#66766a;--line:#dfe6dc;--white:#fff;--gold:#d9a84e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Segoe UI",Arial,sans-serif}
+header{height:72px;padding:0 clamp(20px,6vw,88px);display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--line)}
+.brand{font-size:22px;font-weight:800;letter-spacing:-.8px;color:var(--forest)}.brand span{color:#78977d}.header-tag{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.hero{background:var(--forest);color:#fff;padding:clamp(42px,7vw,86px) clamp(20px,8vw,110px);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff18;border-radius:50%;right:-100px;top:-120px;box-shadow:0 0 0 50px #ffffff08,0 0 0 100px #ffffff05}
+.kicker{color:#c3d7c6;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700}.hero h1{font-size:clamp(36px,5.5vw,66px);line-height:1.06;letter-spacing:-2px;max-width:800px;margin:17px 0 22px}.hero p{max-width:690px;color:#d9e5da;font-size:18px;margin:0}.hero-note{display:flex;gap:9px;flex-wrap:wrap;margin-top:28px}.chip{border:1px solid #ffffff35;border-radius:40px;padding:6px 12px;font-size:12px;color:#e5eee5}
+.wrap{max-width:960px;margin:0 auto;padding:38px 20px 70px}.intro{display:flex;gap:24px;justify-content:space-between;align-items:flex-start;margin-bottom:24px}.intro h2{font-size:27px;letter-spacing:-.5px;margin:0 0 5px}.intro p{color:var(--muted);margin:0;max-width:680px}.duration{white-space:nowrap;border:1px solid var(--line);background:white;padding:9px 13px;border-radius:30px;font-size:12px;color:var(--muted)}
+.progressbox{background:#fff;border:1px solid var(--line);padding:17px 20px;border-radius:14px;margin-bottom:22px}.progressrow{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);margin-bottom:10px}.track{height:6px;background:#edf1eb;border-radius:10px;overflow:hidden}.bar{height:100%;width:0;background:var(--green);transition:width .2s}
+.stepnav{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 18px}.stepdot{border:1px solid var(--line);background:#fff;border-radius:30px;padding:7px 12px;font-size:12px;color:var(--muted);cursor:pointer}.stepdot.active{background:var(--forest);color:#fff;border-color:var(--forest)}.stepdot.done{background:var(--sage);color:var(--forest);border-color:var(--sage)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(22px,4vw,38px);display:none}.panel.active{display:block;animation:fade .18s ease}@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+.panelhead{display:flex;gap:15px;align-items:flex-start;margin-bottom:27px}.num{width:42px;height:42px;border-radius:12px;background:var(--sage);display:grid;place-items:center;color:var(--forest);font-weight:800;flex-shrink:0}.panel h3{font-size:25px;letter-spacing:-.6px;margin:0 0 4px}.panelhead p{margin:0;color:var(--muted);font-size:14px}.subhead{font-size:15px;font-weight:700;margin:26px 0 10px}.field{margin:20px 0}.field>label,.qtitle{display:block;font-weight:650;font-size:14px;margin-bottom:8px}.hint{font-size:12px;color:var(--muted);margin:-3px 0 10px}.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.input,select,textarea{width:100%;font:inherit;font-size:14px;border:1px solid #d6e0d5;border-radius:9px;padding:12px 13px;background:#fff;color:var(--ink);outline:none}.input:focus,select:focus,textarea:focus{border-color:#6b9676;box-shadow:0 0 0 3px #eaf2e9}textarea{min-height:100px;resize:vertical}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.choice{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:11px 12px;cursor:pointer;font-size:13px;font-weight:400;transition:.12s}.choice:hover{background:#f7faf6;border-color:#bdcfbd}.choice:has(input:checked){background:#edf4ed;border-color:#7da184}.choice input{accent-color:var(--green);margin-top:4px}.vision{background:#f1f5ed;border:1px solid #e0e9dc;border-radius:13px;padding:20px;margin:18px 0}.vision .mini{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--green);font-weight:800}.vision h4{font-size:22px;margin:7px 0 8px;color:var(--forest)}.vision p{font-size:14px;margin:7px 0;color:#4f6254}.callout{font-size:13px;background:#fbf6e9;border-left:3px solid var(--gold);padding:12px 14px;color:#625233;border-radius:0 8px 8px 0;margin:16px 0}
+.navbuttons{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:27px;padding-top:20px;border-top:1px solid var(--line)}button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:12px 20px;font-size:14px;font-weight:700}.primary{background:var(--forest);color:#fff}.primary:hover{background:#28523a}.secondary{background:#eef2eb;color:var(--forest)}.skip{background:transparent;color:var(--muted);padding:10px}.navright{display:flex;gap:9px}.privacy{font-size:12px;color:var(--muted);margin-top:18px}.success{display:none;background:#eaf4e9;border:1px solid #cbdcca;border-radius:14px;padding:20px;margin-top:18px;color:var(--forest)}footer{border-top:1px solid var(--line);text-align:center;padding:26px 20px;color:var(--muted);font-size:12px}
+@media(max-width:650px){header{height:62px}.header-tag{display:none}.intro{display:block}.duration{display:inline-block;margin-top:14px}.inputs,.choices{grid-template-columns:1fr}.stepdot{font-size:11px;padding:6px 9px}.hero h1{letter-spacing:-1.2px}.panelhead{gap:11px}.panel h3{font-size:22px}.navbuttons{align-items:stretch}.navright{flex:1;justify-content:flex-end}.navbuttons button{padding:11px 14px}}
+.panel{display:block !important;animation:none !important}.stepnav{display:none !important}.navbuttons .secondary,.navbuttons .skip{display:none !important}
+</style>
+</head>
+<body>
+<header><div class="brand">Farmer<span>Voice.</span></div><div class="header-tag">Independent farm research · AGRIOS concept study</div></header>
+<section class="hero">
+ <div class="kicker">Research with farmers, not just about farmers</div>
+ <h1>A better understanding of<br>how farms really work.</h1>
+ <p>We are studying farming decisions, economics, existing technology and the future farmers want. Your experience helps us test ideas honestly and build only what has real value.</p>
+ <div class="hero-note"><span class="chip">No right or wrong answers</span><span class="chip">Skip any question</span><span class="chip">Your experience comes first</span></div>
+</section>
+<main class="wrap">
+ <div class="intro"><div><h2>Farmer research questionnaire</h2><p>This is a research concept, not a sales pitch. We want to learn what works, what fails, and what technology should—or should not—do on a farm.</p></div><span class="duration">Optional · about 8–12 min</span></div>
+ <div class="progressbox"><div class="progressrow"><span>Explore the research sections below</span><span>All questions optional</span></div><div class="track"><div class="bar" style="width:100%"></div></div></div>
+ <nav class="stepnav" id="stepnav" aria-label="Survey sections"></nav>
+ <form id="survey">
+ <!-- 1 -->
+ <section class="panel active" data-title="Farm profile">
+ <div class="panelhead"><div class="num">01</div><div><h3>Your farm and farming system</h3><p>Understand the context in which your decisions are made.</p></div></div>
+ <div class="inputs">
+ <div class="field"><label for="region">Village / district / state</label><input class="input" id="region" name="region" placeholder="e.g. village, district, state"></div>
+ <div class="field"><label for="experience">Years involved in farming</label><select id="experience" name="experience"><option value="">Choose if relevant</option><option>Under 5 years</option><option>5–15 years</option><option>16–30 years</option><option>More than 30 years</option></select></div>
+ <div class="field"><label for="land">Cultivated land area</label><select id="land" name="land"><option value="">Choose if relevant</option><option>Under 2 acres</option><option>2–5 acres</option><option>5–10 acres</option><option>10–20 acres</option><option>Over 20 acres</option></select></div>
+ <div class="field"><label for="tenure">Land arrangement</label><select id="tenure" name="tenure"><option value="">Choose if relevant</option><option>Owned</option><option>Leased</option><option>Family / shared</option><option>Mixed</option></select></div>
+ </div>
+ <div class="field"><label for="crops">Crops and seasons you usually cultivate</label><input class="input" id="crops" name="crops" placeholder="Crop names, season, rotation..."></div>
+ <div class="field"><label for="resources">Main farm resources (optional)</label><textarea id="resources" name="resources" placeholder="Irrigation, machinery, storage, workers, livestock, etc."></textarea></div>
+ <div class="field"><label for="decisionmakers">Who is involved in major farm decisions?</label><select id="decisionmakers" name="decisionmakers"><option value="">Choose if relevant</option><option>Mostly me</option><option>Family / partners</option><option>Farm manager or workers</option><option>Advisers / other people</option><option>Shared decision</option></select></div>
+ </section>
+ <!-- 2 -->
+ <section class="panel" data-title="Farm operations">
+ <div class="panelhead"><div class="num">02</div><div><h3>How your farm operates</h3><p>Explore the season from planning to harvest and sale.</p></div></div>
+ <div class="field"><div class="qtitle">Which activities do you plan in advance?</div><div class="choices">
+ <label class="choice"><input type="checkbox" name="planned" value="Crop and variety">Crop and variety selection</label><label class="choice"><input type="checkbox" name="planned" value="Sowing timing">Sowing date</label><label class="choice"><input type="checkbox" name="planned" value="Inputs">Seed, fertilizer and chemicals</label><label class="choice"><input type="checkbox" name="planned" value="Irrigation">Irrigation schedule</label><label class="choice"><input type="checkbox" name="planned" value="Labour and machinery">Labour and machinery</label><label class="choice"><input type="checkbox" name="planned" value="Harvest and sale">Harvest and sale plan</label>
+ </div></div>
+ <div class="inputs">
+ <div class="field"><label for="records">How do you track farm expenses?</label><select id="records" name="records"><option value="">Choose if relevant</option><option>Written notebook</option><option>Phone / spreadsheet</option><option>Accountant / family member</option><option>Memory / estimate</option><option>Other</option></select></div>
+ <div class="field"><label for="selling">How do you decide when / where to sell?</label><select id="selling" name="selling"><option value="">Choose if relevant</option><option>Mandi / local market</option><option>Trader / commission agent</option><option>Contract / direct buyer</option><option>Storage and wait</option><option>Depends on crop and price</option></select></div>
+ </div>
+ <div class="field"><label for="costs">Which costs vary most or are hardest to predict?</label><textarea id="costs" name="costs" placeholder="Land preparation, inputs, irrigation, labour, machinery, transport..."></textarea></div>
+ <div class="field"><label for="seasondecisions">Describe one important decision you make during a crop season.</label><textarea id="seasondecisions" name="seasondecisions" placeholder="What information do you use? Who helps? What makes the decision difficult?"></textarea></div>
+ <div class="field"><label for="successmeasure">What does a successful season mean to you?</label><textarea id="successmeasure" name="successmeasure" placeholder="Profit, reliable yield, less risk, soil improvement, time, something else..."></textarea></div>
+ </section>
+ <!-- 3 -->
+ <section class="panel" data-title="Farm economics">
+ <div class="panelhead"><div class="num">03</div><div><h3>Economics, risk and outcomes</h3><p>We are interested in real outcomes—not assumptions.</p></div></div>
+ <div class="field"><label for="profitcalc">Before sowing, how do you estimate likely cost and profit?</label><select id="profitcalc" name="profitcalc"><option value="">Choose if relevant</option><option>Detailed calculation</option><option>Rough estimate</option><option>Previous season's experience</option><option>Advice from others</option><option>I usually don't estimate</option></select></div>
+ <div class="field"><label for="financialpressure">At what point in the season is cash pressure usually highest?</label><select id="financialpressure" name="financialpressure"><option value="">Choose if relevant</option><option>Land preparation / sowing</option><option>Input purchase</option><option>Crop maintenance</option><option>Harvest</option><option>After selling / payment delay</option><option>Varies by season</option></select></div>
+ <div class="field"><label for="losses">What has caused a meaningful loss or unexpected expense in recent seasons?</label><textarea id="losses" name="losses" placeholder="Weather, pests, input choices, machinery, price changes, delayed payments..."></textarea></div>
+ <div class="field"><label for="impact">If you have tried a new practice or tool, what changed in measurable terms?</label><textarea id="impact" name="impact" placeholder="Cost, yield, quality, time, water, labour, risk—or no measurable change."></textarea></div>
+ <div class="field"><label for="recordsconfidence">How confident are you in knowing the actual profit from each crop?</label><select id="recordsconfidence" name="recordsconfidence"><option value="">Choose if relevant</option><option>Very confident</option><option>Somewhat confident</option><option>Not very confident</option><option>I don't calculate it</option></select></div>
+ </section>
+ <!-- 4 -->
+ <section class="panel" data-title="Technology today">
+ <div class="panelhead"><div class="num">04</div><div><h3>Technology you already use</h3><p>Tell us about actual tools and experiences, positive or negative.</p></div></div>
+ <div class="field"><div class="qtitle">Which of these have you used for farming?</div><div class="choices">
+ <label class="choice"><input type="checkbox" name="techused" value="Smartphone / WhatsApp">Smartphone / WhatsApp</label><label class="choice"><input type="checkbox" name="techused" value="Weather app">Weather app or forecast</label><label class="choice"><input type="checkbox" name="techused" value="Agriculture app">Agriculture mobile app</label><label class="choice"><input type="checkbox" name="techused" value="Online videos">Online videos / social media</label><label class="choice"><input type="checkbox" name="techused" value="Digital market / payments">Digital market / payments</label><label class="choice"><input type="checkbox" name="techused" value="Soil / water testing">Soil or water testing tools</label><label class="choice"><input type="checkbox" name="techused" value="Sensors / automation">Sensors / automated equipment</label><label class="choice"><input type="checkbox" name="techused" value="AI tool">AI assistant or image diagnosis</label><label class="choice"><input type="checkbox" name="techused" value="None">None of these</label>
+ </div></div>
+ <div class="field"><label for="techname">Which specific app, device or service do you remember using?</label><input class="input" id="techname" name="techname" placeholder="Name it if you remember"></div>
+ <div class="field"><label for="techresult">What happened when you used it? What result did you get?</label><textarea id="techresult" name="techresult" placeholder="Did it change a decision or outcome? Was it useful, confusing, inaccurate, or unused?"></textarea></div>
+ <div class="field"><label for="stoppedtech">Have you stopped using any technology? What made you stop?</label><textarea id="stoppedtech" name="stoppedtech" placeholder="Cost, complexity, unreliable advice, connectivity, no benefit, etc."></textarea></div>
+ <div class="field"><label for="techaccess">What makes technology difficult to use on your farm?</label><textarea id="techaccess" name="techaccess" placeholder="Language, internet, time, training, trust, device access, other..."></textarea></div>
+ </section>
+ <!-- 5 -->
+ <section class="panel" data-title="Technology and trust">
+ <div class="panelhead"><div class="num">05</div><div><h3>Technology: benefit, risk and trust</h3><p>Adoption is about what technology does in real life—not just whether it sounds attractive.</p></div></div>
+ <div class="field"><div class="qtitle">What would you most want technology to improve?</div><div class="choices">
+ <label class="choice"><input type="checkbox" name="techbenefit" value="Profit / cost">Profit or cost control</label><label class="choice"><input type="checkbox" name="techbenefit" value="Crop loss prevention">Prevent crop loss</label><label class="choice"><input type="checkbox" name="techbenefit" value="Time / labour">Save time or labour</label><label class="choice"><input type="checkbox" name="techbenefit" value="Water / inputs">Use water and inputs better</label><label class="choice"><input type="checkbox" name="techbenefit" value="Decision confidence">Improve decision confidence</label><label class="choice"><input type="checkbox" name="techbenefit" value="Market access">Improve market access</label>
+ </div></div>
+ <div class="field"><label for="trustsource">What makes agricultural advice trustworthy to you?</label><select id="trustsource" name="trustsource"><option value="">Choose if relevant</option><option>Proven results on nearby farms</option><option>Qualified local expert</option><option>Clear evidence and explanation</option><option>My own field experience</option><option>Trusted farmer recommendation</option><option>Independent testing / validation</option></select></div>
+ <div class="field"><label for="wrongadvice">If a digital recommendation conflicts with your experience, what should happen?</label><textarea id="wrongadvice" name="wrongadvice" placeholder="What should the system explain, check or allow you to do?"></textarea></div>
+ <div class="field"><label for="automationcomfort">Which level of technology control would you be comfortable with?</label><select id="automationcomfort" name="automationcomfort"><option value="">Choose if relevant</option><option>Information only</option><option>Advice; I decide and act</option><option>Prepare actions for my approval</option><option>Automatic action only within limits I set</option><option>Not comfortable with automation</option></select></div>
+ <div class="field"><label for="neverreplace">What should technology never replace in farming?</label><textarea id="neverreplace" name="neverreplace" placeholder="Your judgement, relationships, local knowledge, control, something else..."></textarea></div>
+ </section>
+ <!-- 6 -->
+ <section class="panel" data-title="AGRIOS vision">
+ <div class="panelhead"><div class="num">06</div><div><h3>Consider the AGRIOS vision</h3><p>Read the concept, then tell us honestly what you think.</p></div></div>
+ <div class="vision"><div class="mini">Concept under research · Not a finished product</div><h4>AGRIOS — A Farm Operating System</h4>
+ <p>Imagine one farm-focused system that brings together field history, crop plans, weather, soil and water information, crop health, input use, farm expenses, market signals and season outcomes.</p>
+ <p>It could help coordinate decisions across fields and across the crop cycle, explain recommendations, learn from verified farm results and show uncertainty when information is incomplete.</p>
+ <p>The intended goal is better farm decisions and stronger profitability—not technology for its own sake. Farmers retain control, with clear permission boundaries for any action.</p></div>
+ <div class="callout">This is a vision to test, not a claim that AGRIOS already delivers these capabilities. It is completely acceptable to disagree or identify missing realities.</div>
+ <div class="field"><label for="visionreaction">What is your first, honest reaction to this vision?</label><textarea id="visionreaction" name="visionreaction" placeholder="Useful, too broad, confusing, unrealistic, promising, or something else—and why?"></textarea></div>
+ <div class="field"><label for="visionneed">Does a connected system like this address a real need in your farm?</label><select id="visionneed" name="visionneed"><option value="">Choose if relevant</option><option>Yes, a strong need</option><option>Some parts may be useful</option><option>Not sure</option><option>No, separate tools work better</option><option>No need for this</option></select></div>
+ <div class="field"><label for="visionmissing">What is missing from this vision to make it realistic for farmers?</label><textarea id="visionmissing" name="visionmissing"></textarea></div>
+ <div class="field"><label for="visiondifference">What would AGRIOS need to do differently from current apps or services?</label><textarea id="visiondifference" name="visiondifference"></textarea></div>
+ <div class="field"><label for="farmknowledge">What must AGRIOS learn about your farm before giving advice?</label><textarea id="farmknowledge" name="farmknowledge" placeholder="Local conditions, field history, preferences, resources, constraints..."></textarea></div>
+ </section>
+ <!-- 7 -->
+ <section class="panel" data-title="Feature validation">
+ <div class="panelhead"><div class="num">07</div><div><h3>Which AGRIOS capabilities matter?</h3><p>Choose based on usefulness to your farm. You can leave this section blank.</p></div></div>
+ <div class="field"><div class="qtitle">Which capabilities would you want to explore? (Select any)</div><div class="choices">
+ <label class="choice"><input type="checkbox" name="agriosfeatures" value="Farm profit planner">Crop cost, revenue and profit simulator</label><label class="choice"><input type="checkbox" name="agriosfeatures" value="Crop Doctor">Crop Doctor with evidence and confidence</label><label class="choice"><input type="checkbox" name="agriosfeatures" value="Weather intelligence">Field-level weather and risk alerts</label><label class="choice"><input type="checkbox" name="agriosfeatures" value="Input optimization">Input-use and expense optimization</label><label class="choice"><input type="checkbox" name="agriosfeatures" value="Farm memory">Farm history and season-to-season learning</label><label class="choice"><input type="checkbox" name="agriosfeatures" value="Farm planning">Whole-farm activity and crop planning</label><label class="choice"><input type="checkbox" name="agriosfeatures" value="Market intelligence">Market price and selling intelligence</label><label class="choice"><input type="checkbox" name="agriosfeatures" value="Water management">Water / irrigation decision support</label><label class="choice"><input type="checkbox" name="agriosfeatures" value="Expert connection">Access to verified experts</label><label class="choice"><input type="checkbox" name="agriosfeatures" value="Automation">Farmer-approved automation</label>
+ </div></div>
+ <div class="field"><label for="topfeature">If only one capability could be built first, which should it be—and why?</label><textarea id="topfeature" name="topfeature"></textarea></div>
+ <div class="field"><label for="evidence">What proof would you need before relying on AGRIOS?</label><textarea id="evidence" name="evidence" placeholder="Local trials, transparent results, expert validation, references, etc."></textarea></div>
+ <div class="field"><label for="delivery">How would you prefer to access a service like this?</label><select id="delivery" name="delivery"><option value="">Choose if relevant</option><option>Mobile app</option><option>WhatsApp</option><option>Phone call / voice</option><option>Website</option><option>Local adviser or service centre</option><option>Combination</option></select></div>
+ </section>
+ <!-- 8 -->
+ <section class="panel" data-title="Adoption & future">
+ <div class="panelhead"><div class="num">08</div><div><h3>Adoption, value and the future</h3><p>Help us understand what would make a useful service sustainable.</p></div></div>
+ <div class="field"><label for="adoption">What would be the biggest reason to try AGRIOS?</label><select id="adoption" name="adoption"><option value="">Choose if relevant</option><option>Demonstrated increase in profit</option><option>Lower costs or reduced losses</option><option>Trusted local recommendation</option><option>Free trial with real farm results</option><option>Easy to use in my language</option><option>Other</option></select></div>
+ <div class="field"><label for="barrier">What might stop you from trying or continuing to use it?</label><textarea id="barrier" name="barrier" placeholder="Trust, price, time, access, inaccurate advice, no clear benefit..."></textarea></div>
+ <div class="field"><label for="pricevalue">If it proved useful, what payment approach would feel fair?</label><select id="pricevalue" name="pricevalue"><option value="">Choose if relevant</option><option>Free basic service</option><option>Small monthly subscription</option><option>Pay per service / season</option><option>Included through cooperative / FPO</option><option>Paid by a partner / institution</option><option>Only pay after proven result</option><option>I would not pay</option></select></div>
+ <div class="field"><label for="futurefarm">What would you most like farming to look like 10 years from now?</label><textarea id="futurefarm" name="futurefarm" placeholder="For your family, your farm, your village and the next generation..."></textarea></div>
+ <div class="field"><label for="finalthought">What should the AGRIOS team hear that we have not asked?</label><textarea id="finalthought" name="finalthought"></textarea></div>
+ <div class="field"><label for="pilot">Would you consider participating in a future research interview or farm pilot?</label><select id="pilot" name="pilot"><option value="">Choose if relevant</option><option>Yes</option><option>Possibly—tell me more</option><option>No</option></select></div>
+ <div class="inputs">
+ <div class="field"><label for="contactname">Name (optional)</label><input class="input" id="contactname" name="contactname" placeholder="Optional"></div>
+ <div class="field"><label for="contact">Phone / preferred contact (optional)</label><input class="input" id="contact" name="contact" placeholder="Only if you want follow-up"></div>
+ </div>
+ </section>
+ <div class="navbuttons" style="justify-content:flex-end"><button type="submit" class="primary">Submit Research Response ↓</button></div>
+ <p class="privacy">All questions are optional. When connected, your answers are sent to the research team's private Google Sheet. Contact details are optional. Do not include sensitive personal or financial details.</p>
+ <div class="success" id="success" role="status"><strong>Thank you for contributing.</strong><br>Your response has been sent to the research database. Thank you for helping with this study.</div>
+ </form>
+</main>
+<footer>Farmer Voice · AGRIOS concept and agricultural research · Independent farmer feedback</footer>
+<script>
+// After deploying the Google Apps Script web app, paste its URL between the quotes.
+const GOOGLE_APPS_SCRIPT_URL =  "https://script.google.com/macros/s/AKfycbyXwB5rZj-Z7SJmvW-HKLmQEyVxQ105Ua2zV5T5Ib8VTac_SRO0-aWJCYS2GGiy4jNx/exec";
+
+
+document.getElementById("survey").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const submitButton = this.querySelector('button[type="submit"]');
+    const successBox = document.getElementById("success");
+    if (!GOOGLE_APPS_SCRIPT_URL.startsWith("https://script.google.com/macros/s/")) {
+        alert("The research database is not connected yet. Please contact the research team.");
+        return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending response…";
+    successBox.style.display = "none";
+
+    const data = {
+        study: "Farmer Voice / AGRIOS concept research",
+        responseId: (crypto.randomUUID ? crypto.randomUUID() : "FV-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10)),
+        submittedAt: new Date().toISOString(),
+        answers: {}
+    };
+
+    const formData = new FormData(this);
+    for (const [key, value] of formData.entries()) {
+        if (data.answers[key] !== undefined) {
+            if (!Array.isArray(data.answers[key])) data.answers[key] = [data.answers[key]];
+            data.answers[key].push(value);
+        } else {
+            data.answers[key] = value;
+        }
+    }
+
+    try {
+        // text/plain avoids a browser CORS preflight for a Google Apps Script web app.
+        // Apps Script's response is opaque in no-cors mode, so this confirms dispatch,
+        // not a read-back verification of the spreadsheet row.
+        await fetch(GOOGLE_APPS_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {"Content-Type": "text/plain;charset=utf-8"},
+            body: JSON.stringify(data)
+        });
+
+        successBox.innerHTML = "<strong>Thank you for contributing.</strong><br>Your response has been sent to the research database.";
+        successBox.style.display = "block";
+        successBox.scrollIntoView({behavior: "smooth", block: "center"});
+        this.reset();
+    } catch (error) {
+        console.error("Farmer survey submission failed:", error);
+        alert("We couldn't send your response. Please check your internet connection and try again.");
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Research Response ↓";
+    }
+});
+</script>
+</body>
+</html>
