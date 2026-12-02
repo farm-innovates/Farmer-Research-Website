@@ -1,14 +1,12 @@
 <!DOCTYPE html>
 
-<!DOCTYPE html>
-
 <html lang="hi">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="#173D2D" name="theme-color"/>
-<meta content="AGRIOS का किसान-केंद्रित परिचय, खेती की वास्तविक चुनौतियां, भविष्य की जिम्मेदार कृषि-सहायता की दृष्टि और किसान सर्वे।" name="description"/>
-<title>खेती के फैसले | AGRIOS — किसान-केंद्रित कृषि पहल</title>
+<meta content="AGRIOS is being developed as an Autonomous Farm Operating System powered by Farmer Profit Intelligence—connecting farm context, costs, risks and decisions to support better-informed farm management." name="description"/>
+<title>AGRIOS — Farmer Profit Intelligence | Autonomous Farm Operating System</title>
 <style>
 :root{
   --forest:#173D2D; --forest-deep:#102B20; --green:#477A50; --leaf:#BBD69A;
@@ -238,6 +236,38 @@ section{padding:82px 0}
 .agrios-v12-addition .agrios-public-details ul { margin:.4rem 0 0; padding-left:1.35rem; }
 .agrios-v12-addition .agrios-public-details li { color:#414b40; line-height:1.8; margin:.4rem 0; }
 .agrios-v12-addition .agrios-note { max-width:960px; margin:1.2rem auto 0; color:#66705e; line-height:1.75; }
+
+/* AGRIOS differentiation comparison */
+.difference-section{background:#f4f6ef;padding:78px 0}
+.difference-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:980px;margin:30px auto 0}
+.difference-panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:25px}
+.difference-panel.agrios{background:#e8eddf;border-color:#c6d8bc}
+.difference-panel h3{color:var(--forest);font-size:1.15rem;margin:0 0 16px}
+.difference-list{display:grid;gap:13px;margin:0;padding:0;list-style:none}
+.difference-list li{display:grid;grid-template-columns:24px 1fr;gap:10px;color:#526457;line-height:1.65;font-size:.92rem}
+.difference-list .mark{font-weight:900;color:var(--green)}
+.difference-note{max-width:980px;margin:18px auto 0;color:var(--muted);font-size:.82rem;line-height:1.7}
+.difference-bottom{max-width:980px;margin:24px auto 0;padding:24px 26px;background:var(--forest);color:#fff;border-radius:20px}
+.difference-bottom strong{display:block;color:var(--leaf);font-size:1.08rem;margin-bottom:7px}
+.difference-bottom p{margin:0;color:#e0e9dc;line-height:1.75}
+@media(max-width:640px){.difference-section{padding:58px 0}.difference-grid{grid-template-columns:1fr}.difference-panel{padding:20px}.difference-bottom{padding:21px}}
+
+
+/* AGRIOS positioning: Farmer Profit Intelligence */
+.profit-section{background:#f0f3e9;padding:82px 0}
+.profit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:30px auto 0}
+.profit-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:23px;min-height:235px;box-shadow:0 10px 28px rgba(25,55,38,.045)}
+.profit-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--mint);color:var(--forest);font-size:1.35rem;font-weight:850;margin-bottom:16px}
+.profit-card h3{color:var(--forest);font-size:1.06rem;margin:0 0 9px}
+.profit-card p{color:var(--muted);font-size:.9rem;line-height:1.75;margin:0}
+.profit-equation{max-width:850px;margin:22px auto 0;background:var(--forest);color:#fff;border-radius:20px;padding:23px 26px;text-align:center}
+.profit-equation strong{color:var(--leaf);font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+.profit-equation p{font-size:clamp(1.1rem,2.5vw,1.55rem);font-weight:800;margin:10px 0;color:#fff}
+.profit-equation small{display:block;color:#d6e1d4;line-height:1.65}
+.profit-caveat{text-align:center;color:var(--muted);font-size:.88rem;margin:16px auto 0;max-width:850px}
+@media(max-width:900px){.profit-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.profit-section{padding:58px 0}.profit-grid{grid-template-columns:1fr}.profit-card{min-height:0;padding:20px}.profit-equation{padding:20px}}
+
 </style>
 </head>
 <body>
@@ -251,12 +281,12 @@ section{padding:82px 0}
 <nav aria-label="Main navigation" class="wrap nav">
 <a aria-label="Homepage" class="brand" href="#home">
 <span class="brand-mark">✦</span>
-<span class="brand-copy"><strong class="lang-hi">खेती के फैसले</strong><strong class="lang-en" hidden="">Farm Decisions</strong><small class="lang-hi">जानकारी • समझ • भरोसा</small><small class="lang-en" hidden="">Information • Context • Trust</small></span>
+<span class="brand-copy"><strong>AGRIOS</strong><small class="lang-hi">किसान की लाभप्रदता • बेहतर फैसले</small><small class="lang-en" hidden="">Farmer Profit Intelligence</small></span>
 </a>
 <div class="nav-links">
-<a href="#challenges"><span class="lang-hi">किसान की चुनौतियां</span><span class="lang-en" hidden="">Farm challenges</span></a>
-<a href="#approach"><span class="lang-hi">हमारा तरीका</span><span class="lang-en" hidden="">Our approach</span></a>
-<a href="#roadmap"><span class="lang-hi">आगे की योजना</span><span class="lang-en" hidden="">Our roadmap</span></a>
+<a href="#profit-intelligence"><span class="lang-hi">किसान का मुनाफा</span><span class="lang-en" hidden="">Farm profitability</span></a>
+<a href="#why-agrios-different"><span class="lang-hi">AGRIOS क्यों?</span><span class="lang-en" hidden="">Why AGRIOS?</span></a>
+<a href="#current-stage"><span class="lang-hi">वर्तमान स्थिति</span><span class="lang-en" hidden="">Current stage</span></a>
 </div>
 <div class="nav-actions">
 <button aria-label="Switch language" class="lang-btn" id="languageToggle" type="button">English</button>
@@ -270,19 +300,19 @@ section{padding:82px 0}
 <div class="wrap">
 <div class="hero-shell">
 <div class="hero-copy">
-<span class="eyebrow"><span class="lang-hi">किसान-केंद्रित पहल</span><span class="lang-en" hidden="">Farmer-first initiative</span></span>
-<h1 class="lang-hi">खेती के फैसले,<br/>अब थोड़ी और<br/><span style="color:var(--leaf)">समझदारी से।</span></h1>
-<h1 class="lang-en" hidden="">Farm decisions,<br/>with a little more<br/><span style="color:var(--leaf)">clarity.</span></h1>
-<p class="lang-hi">मौसम, पानी, फसल की परेशानी या बढ़ता खर्च—खेती में हर फैसला मायने रखता है। हमारा उद्देश्य है कि आपके खेत से जुड़ी उपयोगी जानकारी और व्यावहारिक समझ एक जगह मिले, ताकि आप अपने खेत के लिए बेहतर फैसले ले सकें।</p>
-<p class="lang-en" hidden="">Weather, water, crop problems and rising costs—every farm decision matters. Our aim is to bring useful field information and practical knowledge together, helping you make better-informed decisions for your farm.</p>
-<p class="engline lang-hi">Better information. Better farm decisions.</p>
-<p class="engline lang-en" hidden="">खेती को समझने के लिए, सही जानकारी के साथ।</p>
+<span class="eyebrow"><span class="lang-hi">किसान की लाभप्रदता पर केंद्रित कृषि-तकनीक</span><span class="lang-en" hidden="">Farmer Profit Intelligence · Autonomous Farm Operating System</span></span>
+<h1 class="lang-hi">खेती का हर फैसला,<br/><span style="color:var(--leaf)">मुनाफे की बेहतर</span><br/>समझ के साथ।</h1>
+<h1 class="lang-en" hidden="">Make every farm decision with a <span style="color:var(--leaf)">clearer view of profit.</span></h1>
+<p class="lang-hi">AGRIOS एक ऐसा Farm Operating System विकसित करने की दिशा में है जो खेत, फसल, मिट्टी, पानी, मौसम, खेती के काम और खर्च को जोड़कर समझने में मदद करे—ताकि किसान विकल्पों की लागत, जोखिम और संभावित आर्थिक असर देखकर बेहतर फैसले ले सके।</p>
+<p class="lang-en" hidden="">AGRIOS is being developed as a Farm Operating System that connects fields, crops, soil, water, weather, farm activities and costs—helping farmers compare options, understand risks and make better-informed economic decisions.</p>
+<p class="engline lang-hi">Farm Profit Intelligence · Better Decisions · Continuous Learning</p>
+<p class="engline lang-en" hidden="">किसान की लाभप्रदता • बेहतर फैसले • हर मौसम से सीख</p>
 <div class="hero-buttons">
 <a class="btn btn-primary" href="farmer-survey.html"><span class="lang-hi">अपनी खेती की समस्या बताएं ↗</span><span class="lang-en" hidden="">Tell us your farm challenge ↗</span></a>
 <a class="btn btn-outline" href="#approach"><span class="lang-hi">हमारा तरीका जानें ↓</span><span class="lang-en" hidden="">Explore our approach ↓</span></a>
 </div>
-<p class="hero-note lang-hi">आपकी बात सुनने और खेती की वास्तविक जरूरतों को समझने से शुरुआत।</p>
-<p class="hero-note lang-en" hidden="">Starting by listening to farmers and understanding real needs.</p>
+<p class="hero-note lang-hi">अभी अनुसंधान और विकास का चरण है। यह भविष्य की उत्पाद-दिशा बताता है, पूरी तरह उपलब्ध सेवा का दावा नहीं।</p>
+<p class="hero-note lang-en" hidden="">Research and development stage. This page explains the product direction, not a claim that the full service is available today.</p>
 </div>
 <div class="hero-image">
 <img alt="हरी फसल और खेतों का खुला दृश्य" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/>
@@ -290,8 +320,8 @@ section{padding:82px 0}
 </div>
 </div>
 <div class="trust-strip">
-<div class="trust-item"><div class="trust-icon">⌁</div><div><strong class="lang-hi">खेत का संदर्भ</strong><strong class="lang-en" hidden="">Field context</strong><span class="lang-hi">मिट्टी, पानी, मौसम और फसल</span><span class="lang-en" hidden="">Soil, water, weather and crop</span></div></div>
-<div class="trust-item"><div class="trust-icon">◎</div><div><strong class="lang-hi">काम की जानकारी</strong><strong class="lang-en" hidden="">Useful information</strong><span class="lang-hi">समझने और तुलना करने में मदद</span><span class="lang-en" hidden="">Support to understand and compare</span></div></div>
+<div class="trust-item"><div class="trust-icon">⌁</div><div><strong class="lang-hi">पूरे खेत की समझ</strong><strong class="lang-en" hidden="">Whole-farm context</strong><span class="lang-hi">मिट्टी, पानी, मौसम और फसल</span><span class="lang-en" hidden="">Soil, water, weather and crop</span></div></div>
+<div class="trust-item"><div class="trust-icon">◎</div><div><strong class="lang-hi">लागत और जोखिम</strong><strong class="lang-en" hidden="">Costs and risks</strong><span class="lang-hi">विकल्पों का आर्थिक असर समझना</span><span class="lang-en" hidden="">Understand the economics of choices</span></div></div>
 <div class="trust-item"><div class="trust-icon">♧</div><div><strong class="lang-hi">किसान का निर्णय</strong><strong class="lang-en" hidden="">Farmer stays in control</strong><span class="lang-hi">फैसला आपका, जानकारी साथ में</span><span class="lang-en" hidden="">Your choice, supported by context</span></div></div>
 </div>
 </div>
@@ -300,7 +330,70 @@ section{padding:82px 0}
 <div class="story-band"><div><span class="eyebrow lang-hi" style="color:#d9bd78">AGRIOS को समझें</span><span class="eyebrow lang-en" hidden="" style="color:#d9bd78">Meet AGRIOS</span><h2 class="lang-hi">AGRIOS क्या है?</h2><h2 class="lang-en" hidden="">What is AGRIOS?</h2><p class="lang-hi">AGRIOS खेती के लिए एक विकसित की जा रही कृषि-समझ और निर्णय-सहायता पहल है। इसका उद्देश्य किसान को खेत, फसल, मौसम, संसाधन और खेती के खर्च से जुड़ी जानकारी को बेहतर ढंग से समझने में मदद करना है—ताकि किसान अपने अनुभव और भरोसेमंद जानकारी के आधार पर फैसला कर सके।</p><p class="lang-en" hidden="">AGRIOS is a developing agricultural understanding and decision-support initiative. It aims to help farmers make sense of field, crop, weather, resource and farm-cost information—so they can decide using their own experience and reliable information.</p><p class="lang-hi">यह केवल एक ऐप का विचार नहीं; लक्ष्य है खेती की जरूरतों को ध्यान से समझकर उपयोगी, जिम्मेदार और धीरे-धीरे बेहतर होने वाला सहारा बनाना।</p><p class="lang-en" hidden="">It is more than an app concept: the goal is to understand farming needs and build useful, responsible support step by step.</p></div><img alt="खुले खेत और खेती का भविष्य" src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/></div>
 <div class="story-split" style="margin-top:35px"><div class="story-photo"><img alt="किसान और फसल" src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"/></div><div class="story-copy"><h3 class="lang-hi">AGRIOS में लोगों की रुचि क्यों हो सकती है?</h3><h3 class="lang-en" hidden="">Why might AGRIOS matter to farmers?</h3><p class="lang-hi">क्योंकि खेती के फैसले एक-दूसरे से जुड़े हैं। मौसम का असर सिंचाई पर, सिंचाई का असर लागत पर, फसल की स्थिति का असर काम की योजना पर और बाजार का असर अगली फसल के चुनाव पर पड़ सकता है। AGRIOS इसी जुड़ाव को आसान भाषा में सामने लाने की दिशा में काम करना चाहता है।</p><p class="lang-en" hidden="">Farm decisions are connected: weather affects irrigation, irrigation affects costs, crop condition affects work plans, and markets may influence the next crop. AGRIOS aims to make these connections easier to understand.</p><ul><li class="lang-hi">किसान की जरूरत से शुरुआत</li><li class="lang-hi">एक खेत की पूरी कहानी समझने की दिशा</li><li class="lang-hi">फैसले के पीछे का संदर्भ बताने का प्रयास</li><li class="lang-hi">धीरे-धीरे, जांच के साथ विकास</li><li class="lang-en" hidden="">Start with farmer needs</li><li class="lang-en" hidden="">Understand a field as a whole</li><li class="lang-en" hidden="">Show context behind decisions</li><li class="lang-en" hidden="">Develop gradually and validate</li></ul></div></div>
 </div>
-<div class="story-copy detailed-explanation"><p class="lang-hi">AGRIOS नाम के पीछे विचार है—खेती को अलग-अलग सूचनाओं के बजाय एक जुड़े हुए काम के रूप में समझना। यह एक कृषि-केंद्रित पहल है जो किसान की जरूरतों को समझकर भविष्य में उपयोगी डिजिटल सहायता विकसित करना चाहती है। इसका ध्यान खेत की स्थिति, फसल, मौसम, पानी, संसाधन, खेती के काम और लागत जैसे विषयों को किसान के संदर्भ में देखने पर है। AGRIOS का उद्देश्य किसान को आदेश देना नहीं, बल्कि उसके सामने जानकारी और विकल्प स्पष्ट करना है। यह अभी अनुसंधान और विकास की यात्रा में है; वेबसाइट पर बताए गए भविष्य के विचारों को तैयार या उपलब्ध सेवा न समझें।</p><p class="lang-en" hidden="True">The idea behind AGRIOS is to view farming as a connected activity rather than a collection of isolated information. It is an agriculture-focused initiative seeking to understand farmer needs and develop useful digital support over time. Its public purpose is to explore how field conditions, crops, weather, water, resources, farm operations and costs can be understood in a farmer's context. AGRIOS is not meant to command the farmer, but to make information and choices clearer. It is still on a research and development journey; future ideas described here should not be mistaken for released services.</p></div></section><section class="story-section agrios-deep-dive" id="agrios-more">
+<div class="story-copy detailed-explanation"><p class="lang-hi">AGRIOS नाम के पीछे विचार है—खेती को अलग-अलग सूचनाओं के बजाय एक जुड़े हुए काम के रूप में समझना। यह एक कृषि-केंद्रित पहल है जो किसान की जरूरतों को समझकर भविष्य में उपयोगी डिजिटल सहायता विकसित करना चाहती है। इसका ध्यान खेत की स्थिति, फसल, मौसम, पानी, संसाधन, खेती के काम और लागत जैसे विषयों को किसान के संदर्भ में देखने पर है। AGRIOS का उद्देश्य किसान को आदेश देना नहीं, बल्कि उसके सामने जानकारी और विकल्प स्पष्ट करना है। यह अभी अनुसंधान और विकास की यात्रा में है; वेबसाइट पर बताए गए भविष्य के विचारों को तैयार या उपलब्ध सेवा न समझें।</p><p class="lang-en" hidden="True">The idea behind AGRIOS is to view farming as a connected activity rather than a collection of isolated information. It is an agriculture-focused initiative seeking to understand farmer needs and develop useful digital support over time. Its public purpose is to explore how field conditions, crops, weather, water, resources, farm operations and costs can be understood in a farmer's context. AGRIOS is not meant to command the farmer, but to make information and choices clearer. It is still on a research and development journey; future ideas described here should not be mistaken for released services.</p></div></section>
+<section class="profit-section" id="profit-intelligence">
+<div class="wrap">
+<div class="story-heading">
+<span class="eyebrow lang-hi">AGRIOS का मुख्य उद्देश्य</span><span class="eyebrow lang-en" hidden>THE CORE VALUE</span>
+<h2 class="lang-hi">सिर्फ ज्यादा पैदावार नहीं—बेहतर आर्थिक फैसला।</h2>
+<h2 class="lang-en" hidden>Not yield alone. Better farm economics.</h2>
+<p class="lang-hi">किसान के लिए असली सवाल केवल कितना उत्पादन होगा, यह नहीं है। लागत, पानी, मजदूरी, मशीन, जोखिम, बिक्री मूल्य और अंत में बचने वाला शुद्ध रिटर्न भी मायने रखता है। AGRIOS की प्राथमिक दिशा इन्हें एक साथ समझने में मदद करना है।</p>
+<p class="lang-en" hidden>For a farmer, the question is not only how much a crop may produce. Costs, water, labour, machinery, risk, selling price and the resulting net return matter too. AGRIOS is being designed to help consider these factors together.</p>
+</div>
+<div class="profit-grid">
+<article class="profit-card"><span class="profit-icon">₹</span><h3 class="lang-hi">खर्च समझें</h3><h3 class="lang-en" hidden>Understand costs</h3><p class="lang-hi">खेत और खेती के काम के अनुसार बीज, खाद, दवा, मजदूरी, मशीन, ईंधन और सिंचाई का हिसाब व्यवस्थित करने की दिशा।</p><p class="lang-en" hidden>Organise seed, fertiliser, crop-protection, labour, machinery, fuel and irrigation costs by field and activity.</p></article>
+<article class="profit-card"><span class="profit-icon">⇄</span><h3 class="lang-hi">विकल्पों की तुलना करें</h3><h3 class="lang-en" hidden>Compare choices</h3><p class="lang-hi">फसल या खेती के तरीकों के विकल्पों को अनुमानित लागत, संभावित रिटर्न और बताई गई मान्यताओं के आधार पर समझना।</p><p class="lang-en" hidden>Compare crop and management options using estimated costs, potential returns and clearly stated assumptions.</p></article>
+<article class="profit-card"><span class="profit-icon">◈</span><h3 class="lang-hi">जोखिम को समझें</h3><h3 class="lang-en" hidden>Understand risk</h3><p class="lang-hi">मौसम, पानी, फसल की स्थिति और बाजार की अनिश्चितता को फैसले के संदर्भ में देखना।</p><p class="lang-en" hidden>Consider weather, water, crop condition and market uncertainty in the context of a decision.</p></article>
+<article class="profit-card"><span class="profit-icon">↻</span><h3 class="lang-hi">हर मौसम से सीखें</h3><h3 class="lang-en" hidden>Learn each season</h3><p class="lang-hi">किए गए काम, वास्तविक खर्च और कटाई के नतीजे दर्ज करके अगली योजना को बेहतर बनाने की दिशा।</p><p class="lang-en" hidden>Record activities, actual costs and harvest outcomes to inform the next season's plan.</p></article>
+</div>
+<div class="profit-equation">
+<strong class="lang-hi">AGRIOS का आर्थिक नजरिया</strong><strong class="lang-en" hidden>AGRIOS's economic lens</strong>
+<p class="lang-hi">शुद्ध रिटर्न = कुल बिक्री आय − कुल खेती लागत</p><p class="lang-en" hidden>Net return = Total sales revenue − Total cultivation cost</p>
+<small class="lang-hi">यह समझाने का सामान्य तरीका है। वास्तविक हिसाब में गुणवत्ता, नुकसान, भंडारण, परिवहन, ब्याज, किराया और अन्य लागू लागतें भी शामिल हो सकती हैं।</small>
+<small class="lang-en" hidden>This is a simplified explanation. Actual accounting may also need to include quality adjustments, losses, storage, transport, interest, rent and other applicable costs.</small>
+</div>
+<p class="profit-caveat lang-hi">AGRIOS का उद्देश्य बेहतर आर्थिक फैसलों में सहायता करना है—मुनाफे, पैदावार या नुकसान से बचाव की गारंटी देना नहीं।</p>
+<p class="profit-caveat lang-en" hidden>AGRIOS aims to support better economic decisions; it does not guarantee profit, yield or the avoidance of losses.</p>
+</div>
+</section>
+<section class="difference-section" id="why-agrios-different">
+<div class="wrap">
+<div class="story-heading">
+<span class="eyebrow lang-hi">AGRIOS क्यों अलग है?</span><span class="eyebrow lang-en" hidden>WHY AGRIOS IS DIFFERENT</span>
+<h2 class="lang-hi">सिर्फ जानकारी नहीं—पूरे खेत को जोड़कर समझने की दिशा।</h2><h2 class="lang-en" hidden>More than information—a connected way to understand the whole farm.</h2>
+<p class="lang-hi">कई कृषि प्लेटफॉर्म पहले से मौसम, फसल सलाह, निदान, बाजार या खेत प्रबंधन जैसी सुविधाएं देते हैं। AGRIOS यह दावा नहीं करता कि ये सुविधाएं किसी और के पास नहीं हैं। हमारा लक्ष्य इन्हें किसान के पूरे खेत, वास्तविक लागत, फैसलों और सत्यापित नतीजों से जोड़ने वाला एक उपयोगी operating system बनाना है।</p>
+<p class="lang-en" hidden>Agricultural platforms already offer services such as weather, crop advice, diagnosis, markets and farm management. AGRIOS does not claim these features are exclusive. Its goal is to connect relevant intelligence to the farmer's whole farm, actual costs, decisions and verified outcomes.</p>
+</div>
+<div class="difference-grid">
+<article class="difference-panel">
+<h3 class="lang-hi">अलग-अलग जानकारी और टूल</h3><h3 class="lang-en" hidden>Disconnected information and tools</h3>
+<ul class="difference-list">
+<li><span class="mark">•</span><span class="lang-hi">मौसम, फसल और बाजार की जानकारी अलग-अलग जगह मिल सकती है।</span><span class="lang-en" hidden>Weather, crop and market information may sit in separate places.</span></li>
+<li><span class="mark">•</span><span class="lang-hi">सामान्य सलाह हर खेत की परिस्थिति से मेल नहीं खा सकती।</span><span class="lang-en" hidden>General advice may not reflect the conditions of an individual field.</span></li>
+<li><span class="mark">•</span><span class="lang-hi">खर्च, खेती के काम और फसल के नतीजों का रिकॉर्ड बिखरा रह सकता है।</span><span class="lang-en" hidden>Records of costs, farm operations and crop outcomes can remain scattered.</span></li>
+<li><span class="mark">•</span><span class="lang-hi">किसान को अलग-अलग जानकारी को खुद जोड़कर फैसला करना पड़ सकता है।</span><span class="lang-en" hidden>Farmers may have to connect separate pieces of information themselves.</span></li>
+</ul>
+</article>
+<article class="difference-panel agrios">
+<h3 class="lang-hi">AGRIOS की विकसित होती दिशा</h3><h3 class="lang-en" hidden>What AGRIOS is being designed to do</h3>
+<ul class="difference-list">
+<li><span class="mark">✓</span><span class="lang-hi">हर खेत और फसल का अलग संदर्भ और इतिहास समझना।</span><span class="lang-en" hidden>Build context and history for each field and crop.</span></li>
+<li><span class="mark">✓</span><span class="lang-hi">मिट्टी, पानी, मौसम और फसल की स्थिति को साथ देखना।</span><span class="lang-en" hidden>Consider soil, water, weather and crop conditions together.</span></li>
+<li><span class="mark">✓</span><span class="lang-hi">खेत और काम के अनुसार लागत तथा संसाधनों को समझने में मदद करना।</span><span class="lang-en" hidden>Help make sense of costs and resources by field and activity.</span></li>
+<li><span class="mark">✓</span><span class="lang-hi">कारण, विकल्प और अनिश्चितता स्पष्ट करके किसान को निर्णय में सहायता देना।</span><span class="lang-en" hidden>Support decisions by explaining reasoning, options and uncertainty.</span></li>
+</ul>
+</article>
+</div>
+<div class="difference-bottom">
+<strong class="lang-hi">हमारा उद्देश्य</strong><strong class="lang-en" hidden>Our intended value</strong>
+<p class="lang-hi">किसान को अपनी खेती की पूरी तस्वीर बेहतर समझने, खर्च और जोखिम पर विचार करने और अधिक सूचित फैसले लेने में मदद करना—ताकि लंबे समय में खेत की लाभप्रदता बेहतर करने की संभावना बने।</p>
+<p class="lang-en" hidden>Help farmers build a clearer picture of the whole farm, consider costs and risks, and make better-informed decisions—with the long-term aim of supporting farm profitability.</p>
+</div>
+<p class="difference-note lang-hi">स्पष्टता जरूरी है: दूसरी कंपनियां भी मिलती-जुलती सुविधाएं दे सकती हैं। AGRIOS का अंतर इन्हें एक भरोसेमंद, किसान-केंद्रित और लाभप्रदता पर केंद्रित workflow में जोड़कर साबित करना होगा। यह उत्पाद-दिशा है, आज उपलब्ध या पूरी तरह सत्यापित सेवा का दावा नहीं।</p>
+<p class="difference-note lang-en" hidden>Important: other companies may offer similar individual features. AGRIOS must prove its difference by connecting them into a reliable, farmer-centred workflow focused on farm economics. This is product direction, not a claim that every capability is available or fully validated today.</p>
+</div>
+</section>
+<section class="story-section agrios-deep-dive" id="agrios-more">
 <div class="wrap">
 <div class="story-heading">
 <span class="eyebrow lang-hi">AGRIOS को और करीब से जानें</span>
@@ -711,7 +804,7 @@ section{padding:82px 0}
 </section></main>
 <footer class="footer">
 <div class="wrap footer-inner">
-<div><strong class="lang-hi">खेती के फैसले</strong><strong class="lang-en" hidden="">Farm Decisions</strong><p class="lang-hi">किसान-केंद्रित सोच • उपयोगी जानकारी • जिम्मेदार विकास</p><p class="lang-en" hidden="">Farmer-first thinking • Useful information • Responsible development</p></div>
+<div><strong>AGRIOS</strong><p class="lang-hi">किसान की लाभप्रदता • बेहतर फैसले • जिम्मेदार विकास</p><p class="lang-en" hidden="">Farmer profitability • Better decisions • Responsible development</p></div>
 <div class="footer-links"><a href="#home"><span class="lang-hi">ऊपर जाएं ↑</span><span class="lang-en" hidden="">Back to top ↑</span></a><a href="farmer-survey.html"><span class="lang-hi">किसान सर्वे</span><span class="lang-en" hidden="">Farmer survey</span></a></div>
 </div>
 </footer>
